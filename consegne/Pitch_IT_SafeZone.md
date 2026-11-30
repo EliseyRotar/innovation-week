@@ -27,7 +27,7 @@ La slide delle consegne finali chiede una presentazione breve che risponda a 6 d
 
 **ELISEY · 30 s**
 "Buongiorno, siamo il Team Catalyst. Un catalizzatore accelera una reazione chimica: noi vogliamo accelerare la sicurezza.
-Il mese scorso ho vinto l'**Hackathon di BASF** e il premio è un PCTO di 40 ore nello stabilimento BASF di Zingonia, a 10 chilometri da qui. Lì abbiamo capito una cosa: per BASF la sicurezza viene prima di tutto. È scritto nei suoi valori: *health and safety first*."
+A novembre ho vinto l'**Hackathon di BASF** e il premio è un PCTO di 40 ore nello stabilimento BASF di Zingonia, a 10 chilometri da qui. Lì abbiamo capito una cosa: per BASF la sicurezza viene prima di tutto. È scritto nei suoi valori: *health and safety first*."
 
 **MANUEL · 30 s**
 "Il problema. In un reparto chimico basta un attimo: dimentichi gli occhiali, non riconosci un simbolo, non hai tempo di leggere una scheda di sicurezza di 16 sezioni.
