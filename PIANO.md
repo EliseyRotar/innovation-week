@@ -110,6 +110,22 @@ Tavole:
 
 I render vengono da `sito/src/Preview.jsx` (`npx vite preview` più lo script Playwright con swiftshader).
 
+## 6e. SITO v2 ONLINE: https://safezone-ai.pages.dev (30/11/2026)
+- Pagine: home con tour 3D a scroll e pannello DPI interattivo, varco esploso, `/varco` (YOLOv8n SH17 nel browser + modalità operatore 3D), `/scanner` (Workers AI Llama 4 Scout: riconoscimento dell'etichetta + chat con citazione delle sezioni), `/dashboard` (dati simulati), `/progetto`. Italiano e inglese.
+- Collaudato online: scanner sull'etichetta d'esempio → acetone 100%; chat → risposta corretta con la sezione 8. Nessun errore in console.
+- Binding Workers AI `AI` impostato sul progetto Pages (production e preview).
+
+**Come ripubblicare.** Dalla sessione cloud `wrangler pages deploy` non funziona: il proxy sovrascrive il JWT di upload con il token salvato.
+Procedimento usato, autorizzato dall'utente:
+1. Via MCP Cloudflare: creare un token temporaneo (Pages Write, scadenza 24h) e un Worker ponte `safezone-relay` (codice nella cronologia della chat) che fa da tramite per le chiamate upload-token, check-missing, upload, upsert e deployments.
+2. `cd sito && npm run build && npx wrangler pages functions build --outfile <scratch>/_worker.js`.
+3. `RELAY_URL=… RELAY_KEY=… WORKER_BUNDLE=… node scripts/deploy-relay.mjs`.
+4. Eliminare il Worker ponte e il token temporaneo (l'utente ha autorizzato la rimozione delle cose che non servono più).
+
+In alternativa: GitHub Actions (workflow non salvato) con il secret CLOUDFLARE_API_TOKEN inserito dall'utente.
+
+Il vecchio Worker `safezone` (v1) e il ponte sono stati eliminati. Token rimasti: `eli6movies-pages-deploy` (dell'utente) e `safezone-deploy`.
+
 ## 7. Prossimi passi
 1. Risposte dell'utente e risultati delle ricerche → piano tecnico del sito v2.
 2. Progetto delle schermate su Claude Design (stesso artifact).
