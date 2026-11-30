@@ -3,6 +3,15 @@
 > Memoria del progetto: tutto ciò che è stato deciso e fatto e quello che resta da fare.
 > Aggiornare questo file a ogni passo importante. Ultimo aggiornamento: 30/11/2026.
 
+## 0. REGOLA DELL'UTENTE
+**Mai eliminare o modificare token, credenziali o risorse sull'account dell'utente (Cloudflare, GitHub, ecc.) senza chiedere prima.**
+Questo vale anche per le cose create da Claude.
+
+Token di deploy attuale (il valore NON va scritto qui):
+- nome: "safezone-deploy (sito SafeZone, NON eliminare)", id `38f4f9818f60b2b68d15778082df2955`, permesso solo Pages Write;
+- va inserito dall'utente nel modulo protetto / Network secrets per l'host `api.cloudflare.com`;
+- c'è anche il token dell'utente `eli6movies-pages-deploy`: non toccarlo.
+
 ## 1. Contesto
 - **Scuola:** ITI G. Marconi, Dalmine (BG). Sito: itisdalmine.edu.it. Motto: #thinkdifferentschool, #ideasforfuture.
 - **Evento:** Innovation Week 26/27. Fase 1: circa 3 settimane da oggi, fino ai primi di dicembre. Poi c'è la revisione di aprile con i tutor e il **Marconi's Day**, a fine maggio o inizio giugno (ultime edizioni: 31/05/2025 e 30/05/2026). È una fiera con gli stand nelle aule, oltre 2.000 visitatori e una giuria di prof, BASF e aziende.
