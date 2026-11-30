@@ -63,7 +63,18 @@ Critica onesta: esistono già varchi DPI commerciali (Intenseye, Protex AI). **L
 - Palette corretta e leggibile, ottimizzato per ogni dispositivo.
 - Usare Claude Design, agenti di ricerca e qualsiasi risorsa utile.
 
-## 6. Decisioni aperte (vedi le domande all'utente)
+## 6. Decisioni prese dall'utente il 30/11/2026
+- **AI vera completa:**
+  - varco DPI con la webcam, eseguito nel browser;
+  - scanner: foto dell'etichetta → una AI con visione legge pittogrammi e testo → chat che risponde dalla scheda di sicurezza, citando la sezione;
+  - backend su Cloudflare (Pages Functions).
+- **3D:**
+  1. reparto chimico 3D che si esplora scorrendo la pagina, con punti cliccabili;
+  2. varco SafeZone 3D smontabile in vista esplosa (Raspberry Pi, camera, semaforo, case stampato in 3D), ruotabile.
+- **Dominio:** `safezone.pages.dev`. Se è preso, `safezone-ai.pages.dev`.
+- **Deploy:** tutto via API Cloudflare (direct upload), fatto da Claude; l'utente non tocca niente.
+
+## 6b. Decisioni tecniche aperte
 - Stack del sito.
 - Quali modelli 3D.
 - Profondità della demo AI.
