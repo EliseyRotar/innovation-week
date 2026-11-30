@@ -491,6 +491,13 @@ def slide7(s):
     ], size=17, after=7)
 
 
+def slide9(s):
+    # nel template il testo del foglietto (50 pt) esce dal foglio: lo riduciamo
+    for p in find(s, 3).text_frame.paragraphs:
+        for r in p.runs:
+            r.font.size = Pt(34)
+
+
 def slide10(s):
     replace_group_name(s)
     set_text(find(s, 53), "SICUREZZA\nNEGLI IMPIANTI\nCHIMICI", size=28, bold=True, color=WHITE)
@@ -705,7 +712,7 @@ def main():
     prs = Presentation(str(SRC))
     fix_template_fonts(prs)
     fns = {1: slide1, 2: slide2, 3: slide3, 4: slide4, 5: slide5, 6: slide6, 7: slide7,
-           10: slide10, 13: slide13, 14: slide14, 15: slide15, 16: slide16, 17: slide17,
+           9: slide9, 10: slide10, 13: slide13, 14: slide14, 15: slide15, 16: slide16, 17: slide17,
            18: slide18, 20: slide20, 21: slide21, 22: slide22}
     for i, s in enumerate(prs.slides, 1):
         if i in fns:
