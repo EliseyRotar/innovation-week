@@ -57,7 +57,7 @@ function RaspberryPi4() {
   );
 }
 
-export default function Varco({ explode = 0, state = 'ok', labels = false, ...props }) {
+export default function Varco({ explode = 0, state = 'ok', labels = false, partLabels = {}, ...props }) {
   const screenTex = useMemo(() => gateScreen(state), [state]);
   const stripes = useMemo(() => hazardStripes([3, 1]), []);
   const shell = useMemo(() => new THREE.MeshPhysicalMaterial({ color: NAVY, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.35 }), []);
@@ -70,7 +70,7 @@ export default function Varco({ explode = 0, state = 'ok', labels = false, ...pr
   return (
     <group {...props}>
       {/* base in acciaio */}
-      <Part base={[0, 0.02, 0]} dir={[0, -0.12, 0]} explode={e} labels={labels} label="Base in acciaio" labelSide="left">
+      <Part base={[0, 0.02, 0]} dir={[0, -0.12, 0]} explode={e} labels={labels} label={partLabels.base ?? "Base in acciaio"} labelSide="left">
         <RoundedBox args={[0.56, 0.04, 0.4]} radius={0.012} material={steel} castShadow receiveShadow />
         <mesh position={[0, 0.021, 0.12]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[0.5, 0.08]} />
@@ -79,17 +79,17 @@ export default function Varco({ explode = 0, state = 'ok', labels = false, ...pr
       </Part>
 
       {/* guscio posteriore stampato in 3D */}
-      <Part base={[0, 0.74, -0.035]} dir={[0, 0, -0.32]} explode={e} labels={labels} label="Guscio stampato in 3D (PETG)" labelSide="left">
+      <Part base={[0, 0.74, -0.035]} dir={[0, 0, -0.32]} explode={e} labels={labels} label={partLabels.back ?? "Guscio stampato in 3D (PETG)"} labelSide="left">
         <RoundedBox args={[0.22, 1.36, 0.07]} radius={0.02} smoothness={4} material={shell} castShadow />
       </Part>
 
       {/* Raspberry Pi 4 */}
-      <Part base={[0, 1.02, 0.0]} dir={[0.42, 0.05, 0.0]} explode={e} labels={labels} label="Raspberry Pi 4: esegue l'AI in locale">
+      <Part base={[0, 1.02, 0.0]} dir={[0.42, 0.05, 0.0]} explode={e} labels={labels} label={partLabels.pi ?? "Raspberry Pi 4: esegue l'AI in locale"}>
         <group rotation={[0, 0, Math.PI / 2]} scale={1.6}><RaspberryPi4 /></group>
       </Part>
 
       {/* guscio frontale con schermo e semaforo */}
-      <Part base={[0, 0.74, 0.035]} dir={[0, 0, 0.36]} explode={e} labels={labels} label="Schermo + semaforo LED">
+      <Part base={[0, 0.74, 0.035]} dir={[0, 0, 0.36]} explode={e} labels={labels} label={partLabels.front ?? "Schermo + semaforo LED"}>
         <RoundedBox args={[0.22, 1.36, 0.07]} radius={0.02} smoothness={4} material={shell} castShadow />
         {/* schermo 7" */}
         <mesh position={[0, 0.27, 0.036]}>
@@ -119,7 +119,7 @@ export default function Varco({ explode = 0, state = 'ok', labels = false, ...pr
       </Part>
 
       {/* testa con la camera */}
-      <Part base={[0, 1.5, 0.02]} dir={[0, 0.34, 0.12]} explode={e} labels={labels} label="Camera: riconosce casco, occhiali e guanti">
+      <Part base={[0, 1.5, 0.02]} dir={[0, 0.34, 0.12]} explode={e} labels={labels} label={partLabels.head ?? "Camera: riconosce casco, occhiali e guanti"}>
         <group rotation={[0.28, 0, 0]}>
           <RoundedBox args={[0.3, 0.13, 0.2]} radius={0.03} smoothness={4} material={yellow} castShadow />
           <mesh position={[0, 0, 0.101]} rotation={[Math.PI / 2, 0, 0]} material={glass}>
