@@ -10,7 +10,8 @@ The teacher asked for an overview of the whole project, not the details. Each pe
 ## 1. ELISEY · Introduction (slide 1) · ~40 s
 "Good morning. We are **Team Catalyst**: Andrea, Manuel and I from 5BI, Aimen from 4BI and Cristian from 3BI.
 A catalyst is a substance that speeds up a chemical reaction. We want to speed up safety in the chemical industry.
-Our partner company for the Innovation Week is **BASF**, and our project is called **SafeZone**."
+Our partner company for the Innovation Week is **BASF**, and our project is called **SafeZone**.
+We already know BASF a little: last November I **won the BASF Hackathon**, and the prize is a 40-hour internship at the BASF plant in Zingonia."
 
 ## 2. ANDREA · Who is BASF? (slides 2–5) · ~60 s
 "BASF is a German company, founded in 1865. Today it is **the largest chemical company in the world**.
@@ -51,6 +52,7 @@ Thank you for listening. Do you have any questions?"
 | Question | Who | Answer |
 |---|---|---|
 | Why did you choose BASF safety? | Manuel | Because it is one of BASF's main values and there is a BASF plant near our school. |
+| How do you know BASF? | Elisey | I won the BASF Hackathon in November 2026, so I will do an internship at BASF Zingonia. |
 | Does it work already? | Elisey | Not yet. We are building the first prototype in December and we will show it at Marconi's Day. |
 | Is the AI reliable? | Aimen | It answers only from official safety data sheets, and it always shows the source. |
 | What about privacy? | Aimen | Images are processed on the Raspberry Pi and never saved. |

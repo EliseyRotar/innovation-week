@@ -590,7 +590,7 @@ def slide17(s):
     add_text(s, px + 0.35, y0 + 0.25, pw - 0.7, ph - 0.4, [
         [("I NOSTRI DATI (in raccolta)", {"bold": True, "size": 22, "color": YELLOW})],
         [("Intervista a BASF Zingonia", {"bold": True})],
-        "Quali errori sui DPI vedete più spesso?",
+        "Contatto dal PCTO vinto all'Hackathon BASF",
         [("Questionario: 30+ risposte", {"bold": True})],
         "Tecnici di laboratorio, operatori, studenti PCTO",
         [("Test del prototipo", {"bold": True})],
@@ -641,17 +641,19 @@ def slide20(s):
     add_picture_fit(s, SZ_LOGO, 13.6, 0.2, 6.0, 1.5, scale=0.9)
     W = 20.0
 
-    def person(x, y, w, h, role, name, desc, col):
+    def person(x, y, w, h, role, name, desc, col, badge=None):
         add_box(s, x, y, w, h, fill=WHITE, line=col, radius=0.1, lw=3)
         add_box(s, x, y, w, 0.6, fill=col, radius=0.3)
         add_text(s, x, y, w, 0.6, [role], size=16, bold=True, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
         add_text(s, x + 0.15, y + 0.7, w - 0.3, h - 0.75,
-                 [[(name, {"bold": True, "size": 20, "color": NAVY})], [(desc, {"size": 15, "color": GREY})]],
+                 [[(name, {"bold": True, "size": 20, "color": NAVY})], [(desc, {"size": 15, "color": GREY})]]
+                 + ([[(badge, {"size": 14, "bold": True, "color": AMBER})]] if badge else []),
                  align=PP_ALIGN.CENTER, after=3)
 
-    bw, bh = 6.0, 2.0
-    tx, ty = (W - bw) / 2, 1.9
-    person(tx, ty, bw, bh, "PROJECT MANAGER · AI", "Elisey Rotar · 5BI", "coordina il team e il modello AI", NAVY)
+    bw, bh = 6.6, 2.45
+    tx, ty = (W - bw) / 2, 1.75
+    person(tx, ty, bw, bh, "PROJECT MANAGER · AI", "Elisey Rotar · 5BI", "coordina il team e il modello AI", NAVY,
+           badge="★ Vincitore Hackathon BASF 2026")
     roles = [
         ("BACKEND & DATI", "Andrea Valente", "5BI · API e assistente SDS", B_DARKBLUE),
         ("HARDWARE & IoT", "Manuel Greco", "5BI · Raspberry Pi e 3D", B_GREEN),
@@ -673,7 +675,7 @@ def slide20(s):
     ey = 7.9
     add_box(s, sx, ey, total, 1.2, fill=RGBColor(0xFF, 0xF4, 0xCC), line=AMBER, radius=0.25, lw=2)
     add_text(s, sx + 0.3, ey, total - 0.6, 1.2, [
-        [("SUPPORTO:  ", {"bold": True, "color": AMBER}), ("tutor BASF Zingonia · docenti ITI Marconi · laboratori della scuola", {"color": NAVY})]
+        [("SUPPORTO:  ", {"bold": True, "color": AMBER}), ("tutor BASF Zingonia (PCTO vinto all'Hackathon BASF) · docenti ITI Marconi", {"color": NAVY})]
     ], size=18, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
 
 
