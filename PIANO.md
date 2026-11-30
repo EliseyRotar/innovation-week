@@ -82,6 +82,10 @@ Critica onesta: esistono già varchi DPI commerciali (Intenseye, Protex AI). **L
 - Come fare il deploy (GitHub collegato a Pages oppure upload diretto).
 - Chiave OpenRouter: deve crearla l'utente e salvarla come segreto su Cloudflare, **mai in chat**.
 
+## 6c. Sito v2: stato
+- Piano tecnico completo in `docs/PIANO_SITO.md`. Ricerche in `docs/ricerche/` (3D, AI e backend, deploy).
+- Progetto Pages creato: **safezone-ai** → https://safezone-ai.pages.dev (`safezone.pages.dev` era già preso da qualcun altro).
+
 ## 7. Prossimi passi
 1. Risposte dell'utente e risultati delle ricerche → piano tecnico del sito v2.
 2. Progetto delle schermate su Claude Design (stesso artifact).
