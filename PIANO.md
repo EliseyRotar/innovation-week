@@ -1,0 +1,81 @@
+# PIANO DI LAVORO · SafeZone (Team Catalyst) · Innovation Week 2026/27 con BASF
+
+> Memoria del progetto: tutto ciò che è stato deciso e fatto e quello che resta da fare.
+> Aggiornare questo file a ogni passo importante. Ultimo aggiornamento: 30/11/2026.
+
+## 1. Contesto
+- **Scuola:** ITI G. Marconi, Dalmine (BG). Sito: itisdalmine.edu.it. Motto: #thinkdifferentschool, #ideasforfuture.
+- **Evento:** Innovation Week 26/27. Fase 1: circa 3 settimane da oggi, fino ai primi di dicembre. Poi c'è la revisione di aprile con i tutor e il **Marconi's Day**, a fine maggio o inizio giugno (ultime edizioni: 31/05/2025 e 30/05/2026). È una fiera con gli stand nelle aule, oltre 2.000 visitatori e una giuria di prof, BASF e aziende.
+- **Consegne** (slide 24 del template):
+  - presentazione breve con le 6 domande, più logo, mission e vision
+  - video di massimo 3 minuti
+  - scheda tecnica
+  - Business Model Canvas
+  - file in PDF nella sottocartella "COMPETIZIONI MARCONI'S DAY"
+  - **prodotto funzionante o modello** per la giuria
+  - la scadenza sul template è 10.05.2026: probabilmente è rimasta dall'anno scorso, **da verificare**
+- **Prof d'inglese:** vuole il PowerPoint identico in inglese e una presentazione orale "non nel dettaglio". FATTO.
+
+## 2. Team
+| Nome | Classe | Ruolo proposto (da confermare) |
+|---|---|---|
+| Elisey Rotar | 5BI | Project manager e AI. **Vincitore dell'Hackathon BASF "MarketStrategist" del 26/11/2026**: premio di 40 ore di PCTO a BASF Zingonia. Progetto: PIRadar, github.com/EliseyRotar/piradar-basf-hackathon |
+| Andrea Valente | 5BI | Backend, dati e assistente delle schede di sicurezza |
+| Manuel Greco | 5BI | Hardware, Raspberry Pi e stampa 3D |
+| Aimen Tafihi | 4BI | Design, app e sito |
+| Cristian Babaianu | 3BI | Ricerca, interviste, video e social |
+
+Hardware disponibile: un Raspberry Pi 4, due Raspberry Pi 2 e uno o due kit Arduino. A scuola: stampante 3D, webcam e un budget possibile.
+Nome del gruppo: **Team Catalyst**. Progetto: **SafeZone · AI per la sicurezza chimica**.
+
+## 3. L'idea scelta: SafeZone
+Un assistente AI per la sicurezza nei reparti chimici, fatto di tre parti:
+1. **Varco DPI:** una webcam riconosce casco, occhiali e guanti (YOLO, dataset SH17 più foto nostre) e accende una luce rossa o verde.
+2. **Scanner di etichette:** riconosce i pittogrammi CLP e legge il testo con l'OCR. Poi un LLM con RAG risponde usando **solo** la scheda di sicurezza e cita la sezione.
+3. **Dashboard per il responsabile della sicurezza:** quasi-incidenti e statistiche.
+
+Legame con BASF:
+- il valore "Responsible: health and safety first";
+- il sito di Zingonia (BG), a 10 km dalla scuola, che ha già fatto seminari sulla sicurezza al Marconi;
+- l'hackathon vinto.
+
+Critica onesta: esistono già varchi DPI commerciali (Intenseye, Protex AI). **La parte originale è lo scanner con la scheda di sicurezza**, quindi in pitch e demo va messo al centro.
+
+## 4. Già fatto (tutto nel repository, ramo `claude/basf-innovation-week-uxzidy`)
+- `dati utili al progetto/`: ricerche su BASF, Marconi's Day e idee, con le fonti.
+- `consegne/`:
+  - presentazione IT ed EN in pptx e pdf;
+  - `Pitch_IT_SafeZone.md` (6 domande, mission e vision, copione di 3 minuti, scaletta del video);
+  - `Speech_EN_SafeZone.md` (copione inglese per la prof).
+- `tools/`: `compila_template.py` (rigenera la presentazione italiana) e `traduci_en.py` + `traduzioni_en.py` (versione inglese).
+  - Regole di stile: font DM Sans, scala 1.45, testi brevi, anteprime renderizzate con i font veri tramite fontconfig.
+- `brand/`: logo SafeZone (esagono, scudo e spunta) e logo BASF.
+- `sito/index.html` **v1**: giudicato troppo semplice dall'utente, va rifatto.
+  - online su https://safezone.teamcatalyst.workers.dev (Worker `safezone` sull'account Cloudflare, sottodominio `teamcatalyst`).
+- `design/`: tavole del progetto su Claude Design. Artifact: https://claude.ai/artifact/CHoGEVF1WrDTAP5QTCU9C3
+
+## 5. Sito v2: requisiti dell'utente
+- Indirizzo **nome.pages.dev** (Cloudflare Pages), non workers.dev.
+- Livello **perfetto e professionale**: verrà consegnato e valutato.
+- **Tutto interattivo**, con modelli 3D molto più curati.
+- **Scanner vero**, non un elenco di risposte da cliccare: fotocamera e AI.
+- Valutare se serve un backend.
+- Palette corretta e leggibile, ottimizzato per ogni dispositivo.
+- Usare Claude Design, agenti di ricerca e qualsiasi risorsa utile.
+
+## 6. Decisioni aperte (vedi le domande all'utente)
+- Stack del sito.
+- Quali modelli 3D.
+- Profondità della demo AI.
+- Nome del dominio pages.dev.
+- Come fare il deploy (GitHub collegato a Pages oppure upload diretto).
+- Chiave OpenRouter: deve crearla l'utente e salvarla come segreto su Cloudflare, **mai in chat**.
+
+## 7. Prossimi passi
+1. Risposte dell'utente e risultati delle ricerche → piano tecnico del sito v2.
+2. Progetto delle schermate su Claude Design (stesso artifact).
+3. Sviluppo del sito v2, test su desktop e telefono, deploy su Pages.
+4. Eliminare il Worker `safezone` su workers.dev quando Pages è online (chiedere conferma).
+5. Prototipo reale: modello YOLO dei DPI e scanner su Raspberry Pi.
+6. Quando arriva l'MCP di Microsoft 365: caricare tutti i file nella cartella del gruppo.
+7. Da avere dall'utente: foto del team, nome del referente BASF, conferma dei ruoli.
