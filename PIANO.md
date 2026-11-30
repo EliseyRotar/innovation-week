@@ -74,6 +74,10 @@ Critica onesta: esistono già varchi DPI commerciali (Intenseye, Protex AI). **L
 - **Dominio:** `safezone.pages.dev`. Se è preso, `safezone-ai.pages.dev`.
 - **Deploy:** tutto via API Cloudflare (direct upload), fatto da Claude; l'utente non tocca niente.
 
+- **Lingue:** italiano + inglese (interruttore IT/EN).
+- **Struttura:** home 3D + pagine `/varco`, `/scanner`, `/dashboard`, `/progetto`.
+- **Processo:** prima le schermate su Claude Design (desktop + telefono), con i **render della scena 3D vera**; poi l'approvazione dell'utente; poi lo sviluppo.
+
 ## 6b. Decisioni tecniche aperte
 - Stack del sito.
 - Quali modelli 3D.
