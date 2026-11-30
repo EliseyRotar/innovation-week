@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>SafeZone · Demo varco DPI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07111F}
+a{color:#FFC400}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #FFFFFF; background: #07111F; width: 100%; min-height: 1000px">
+
+<header style="border-bottom: 1px solid #1d3354">
+<nav aria-label="Principale" style="max-width: 1320px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+<svg width="34" height="34" viewBox="0 0 320 320" aria-hidden="true"><polygon points="160,0 298.6,80 298.6,240 160,320 21.4,240 21.4,80" fill="#FFC400"></polygon><path d="M160 70 L240 100 L240 165 C240 213 206 246 160 266 C114 246 80 213 80 165 L80 100 Z" fill="#0B1F3A"></path><path d="M122 168 L150 197 L203 135" fill="none" stroke="#FFC400" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 20px">SafeZone</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 16px">
+<a href="Varco.dc.html" aria-current="page" style="color: #0B1F3A; background: #FFC400; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 6px">Varco DPI</a>
+<a href="Scanner.dc.html" style="color: #E6ECF5; text-decoration: none; padding: 10px 14px; border-radius: 6px">Scanner</a>
+<a href="Dashboard.dc.html" style="color: #E6ECF5; text-decoration: none; padding: 10px 14px; border-radius: 6px">Dashboard</a>
+<button type="button" style="font: inherit; font-weight: 700; font-size: 15px; background: transparent; color: #E6ECF5; border: 1px solid #4A5D7E; padding: 8px 12px; border-radius: 6px; cursor: pointer">IT · EN</button>
+</div>
+</nav>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 36px 32px 64px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.05">Varco DPI dal vivo</h1>
+<p style="margin: 0; font-size: 19px; color: #B8C4D6; max-width: 40em">Mettiti davanti alla webcam. L'AI gira nel tuo browser: nessuna immagine lascia il dispositivo.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="font: inherit; font-weight: 700; font-size: 17px; min-height: 48px; padding: 0 20px; border-radius: 6px; border: 0; background: #FFC400; color: #0B1F3A; cursor: pointer">Avvia la webcam</button>
+<button type="button" style="font: inherit; font-weight: 700; font-size: 17px; min-height: 48px; padding: 0 20px; border-radius: 6px; border: 2px solid #4A5D7E; background: transparent; color: #FFFFFF; cursor: pointer">Usa l'operatore 3D</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<!-- feed -->
+<div style="flex: 999 1 640px; min-width: 0; position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; border: 3px solid #C8102E">
+<img src="/_blob/65123956d12c62cb1777e5538b69b5af" alt="Inquadratura della camera del varco: un operatore con casco e occhiali ma senza guanti" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: absolute; left: 45.5%; top: 21%; width: 9.5%; height: 8%; border: 3px solid #3DFF8A; border-radius: 4px"><span style="position: absolute; left: -3px; top: -30px; background: #3DFF8A; color: #04210F; font-weight: 700; font-size: 14px; padding: 3px 8px; border-radius: 4px; white-space: nowrap">casco 0,96</span></div>
+<div style="position: absolute; left: 47%; top: 27%; width: 6.5%; height: 4%; border: 3px solid #3DFF8A; border-radius: 4px"><span style="position: absolute; left: calc(100% + 8px); top: -4px; background: #3DFF8A; color: #04210F; font-weight: 700; font-size: 14px; padding: 3px 8px; border-radius: 4px; white-space: nowrap">occhiali 0,88</span></div>
+<div style="position: absolute; left: 41.5%; top: 56%; width: 4.5%; height: 7%; border: 3px dashed #FF5C70; border-radius: 4px"></div>
+<div style="position: absolute; left: 54.5%; top: 56%; width: 4.5%; height: 7%; border: 3px dashed #FF5C70; border-radius: 4px"><span style="position: absolute; left: calc(100% + 8px); top: 0; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 3px 8px; border-radius: 4px; white-space: nowrap">guanti: non rilevati</span></div>
+<div style="position: absolute; left: 16px; top: 16px; display: flex; gap: 8px">
+<span style="background: rgba(7,17,31,0.8); font-weight: 700; font-size: 14px; padding: 6px 10px; border-radius: 4px; display: flex; align-items: center; gap: 8px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #FF3B3B"></span>LIVE · 14 fps</span>
+<span style="background: rgba(7,17,31,0.8); font-size: 14px; padding: 6px 10px; border-radius: 4px">YOLO nano · WebGPU</span>
+</div>
+</div>
+
+<!-- esito -->
+<aside aria-label="Esito del controllo" style="flex: 1 1 320px; min-width: 0; background: #0B1F3A; border: 1px solid #1d3354; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: center; gap: 16px; background: rgba(200,16,46,0.18); border: 2px solid #C8102E; border-radius: 10px; padding: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; background: #111418; padding: 8px; border-radius: 20px">
+<span style="width: 22px; height: 22px; border-radius: 50%; background: #FF2D4A; box-shadow: 0 0 18px #FF2D4A"></span>
+<span style="width: 22px; height: 22px; border-radius: 50%; background: #4a3d10"></span>
+<span style="width: 22px; height: 22px; border-radius: 50%; background: #123522"></span>
+</div>
+<div>
+<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 26px">Stop</p>
+<p style="margin: 0; font-size: 17px; color: #FFC2CB">Indossa i guanti prima di entrare.</p>
+</div>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; border-top: 1px solid #2C4467">
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #2C4467; font-size: 18px"><span style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#3DFF8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Casco</span><span style="color: #8FA0BA; font-size: 16px">96%</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #2C4467; font-size: 18px"><span style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#3DFF8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Occhiali</span><span style="color: #8FA0BA; font-size: 16px">88%</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #2C4467; font-size: 18px"><span style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="#FF5C70" stroke-width="3" stroke-linecap="round"></path></svg>Guanti</span><span style="color: #FF5C70; font-size: 16px; font-weight: 700">non rilevati</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #2C4467; font-size: 18px"><span style="display: flex; gap: 10px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#3DFF8A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Camice</span><span style="color: #8FA0BA; font-size: 16px">91%</span></li>
+</ul>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-weight: 700; font-size: 16px">Reparto selezionato</p>
+<div role="group" aria-label="Reparto" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="true" style="font: inherit; font-weight: 700; font-size: 15px; min-height: 40px; padding: 0 12px; border-radius: 6px; border: 2px solid #FFC400; background: #FFC400; color: #0B1F3A; cursor: pointer">Laboratorio</button>
+<button type="button" aria-pressed="false" style="font: inherit; font-weight: 700; font-size: 15px; min-height: 40px; padding: 0 12px; border-radius: 6px; border: 2px solid #4A5D7E; background: transparent; color: #FFFFFF; cursor: pointer">Magazzino</button>
+<button type="button" aria-pressed="false" style="font: inherit; font-weight: 700; font-size: 15px; min-height: 40px; padding: 0 12px; border-radius: 6px; border: 2px solid #4A5D7E; background: transparent; color: #FFFFFF; cursor: pointer">Travaso</button>
+</div>
+<p style="margin: 0; font-size: 15px; color: #8FA0BA">Ogni reparto ha i suoi DPI obbligatori: in laboratorio servono anche occhiali e camice.</p>
+</div>
+</aside>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; border-top: 1px solid #1d3354; padding-top: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 700; color: #FFC400">1 · Guarda</p><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #D5DDEA">La webcam manda 10 fotogrammi al secondo al modello, dentro il browser.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 700; color: #FFC400">2 · Riconosce</p><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #D5DDEA">Una rete YOLO addestrata su 8.000 foto di cantieri e laboratori trova casco, occhiali, guanti e camice.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 700; color: #FFC400">3 · Decide</p><p style="margin: 0; font-size: 17px; line-height: 1.5; color: #D5DDEA">Se manca un DPI richiesto dal reparto, semaforo rosso e messaggio chiaro. Nessuna foto salvata.</p></div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

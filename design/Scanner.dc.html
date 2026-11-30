@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>SafeZone · Scanner di etichette</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7FA}
+a{color:#0B1F3A}a:hover{color:#C8102E}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #0B1F3A; background: #F5F7FA; width: 100%; min-height: 1080px">
+
+<header style="background: #07111F; color: #FFFFFF">
+<nav aria-label="Principale" style="max-width: 1320px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+<svg width="34" height="34" viewBox="0 0 320 320" aria-hidden="true"><polygon points="160,0 298.6,80 298.6,240 160,320 21.4,240 21.4,80" fill="#FFC400"></polygon><path d="M160 70 L240 100 L240 165 C240 213 206 246 160 266 C114 246 80 213 80 165 L80 100 Z" fill="#0B1F3A"></path><path d="M122 168 L150 197 L203 135" fill="none" stroke="#FFC400" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 20px">SafeZone</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 16px">
+<a href="Varco.dc.html" style="color: #E6ECF5; text-decoration: none; padding: 10px 14px; border-radius: 6px">Varco DPI</a>
+<a href="Scanner.dc.html" aria-current="page" style="color: #0B1F3A; background: #FFC400; text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 6px">Scanner</a>
+<a href="Dashboard.dc.html" style="color: #E6ECF5; text-decoration: none; padding: 10px 14px; border-radius: 6px">Dashboard</a>
+<button type="button" style="font: inherit; font-weight: 700; font-size: 15px; background: transparent; color: #E6ECF5; border: 1px solid #4A5D7E; padding: 8px 12px; border-radius: 6px; cursor: pointer">IT · EN</button>
+</div>
+</nav>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 36px 32px 64px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.05">Scanner di etichette</h1>
+<p style="margin: 0; font-size: 19px; color: #3A4A63; max-width: 42em">Fotografa l'etichetta di un prodotto chimico. L'AI riconosce la sostanza e i pittogrammi, poi risponde alle tue domande usando solo la sua scheda di sicurezza.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<!-- colonna sinistra: foto + risultato -->
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; border-radius: 14px; overflow: hidden; background: #6b5a48; aspect-ratio: 900 / 620">
+<img src="/_blob/78c792bd1e1d221b64ee2bda203d5761" alt="Foto dell'etichetta di un flacone di acetone con due pittogrammi di pericolo" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: absolute; left: 63%; top: 16%; width: 13%; height: 19%; border: 3px solid #FFC400; border-radius: 6px"><span style="position: absolute; left: -3px; top: -30px; background: #FFC400; font-weight: 700; font-size: 14px; padding: 3px 8px; border-radius: 4px; white-space: nowrap">GHS02</span></div>
+<div style="position: absolute; left: 76.5%; top: 15%; width: 13%; height: 19%; border: 3px solid #FFC400; border-radius: 6px"><span style="position: absolute; left: -3px; top: -30px; background: #FFC400; font-weight: 700; font-size: 14px; padding: 3px 8px; border-radius: 4px; white-space: nowrap">GHS07</span></div>
+<div style="position: absolute; left: 14%; top: 19%; width: 40%; height: 13%; border: 3px solid #FFFFFF; border-radius: 6px; box-shadow: 0 0 0 2px rgba(0,0,0,0.25)"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="font: inherit; font-weight: 700; font-size: 17px; min-height: 48px; padding: 0 20px; border-radius: 6px; border: 0; background: #0B1F3A; color: #FFFFFF; cursor: pointer">Scatta una foto</button>
+<button type="button" style="font: inherit; font-weight: 700; font-size: 17px; min-height: 48px; padding: 0 20px; border-radius: 6px; border: 2px solid #0B1F3A; background: transparent; color: #0B1F3A; cursor: pointer">Carica un'immagine</button>
+<button type="button" style="font: inherit; font-weight: 700; font-size: 17px; min-height: 48px; padding: 0 20px; border-radius: 6px; border: 2px solid #B8C2D3; background: transparent; color: #3A4A63; cursor: pointer">Scegli dall'elenco</button>
+</div>
+
+<section aria-label="Sostanza riconosciuta" style="background: #FFFFFF; border: 1px solid #D4DBE6; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline">
+<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 30px">Acetone</p>
+<p style="margin: 0; font-size: 16px; color: #3A4A63">CAS 67-64-1 · riconosciuto al 97%</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="display: flex; gap: 12px; align-items: center; flex: 1 1 220px"><img src="/_blob/1e59686d2841de8c1e58528089db79c2" alt="" style="width: 60px; height: 60px; flex: none"><div><p style="margin: 0; font-weight: 700">GHS02 · Infiammabile</p><p style="margin: 0; font-size: 15px; color: #3A4A63">H225 liquido e vapori facilmente infiammabili</p></div></div>
+<div style="display: flex; gap: 12px; align-items: center; flex: 1 1 220px"><img src="/_blob/daef94a8bf06fd0f8343509ad1a4c069" alt="" style="width: 60px; height: 60px; flex: none"><div><p style="margin: 0; font-weight: 700">GHS07 · Irritante</p><p style="margin: 0; font-size: 15px; color: #3A4A63">H319 occhi · H336 sonnolenza o vertigini</p></div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="background: #E6ECF5; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">Occhiali a mascherina</span>
+<span style="background: #E6ECF5; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">Guanti in gomma butilica</span>
+<span style="background: #E6ECF5; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">Lontano da fiamme</span>
+</div>
+</section>
+</div>
+
+<!-- colonna destra: chat -->
+<section aria-label="Chiedi alla scheda di sicurezza" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; border: 1px solid #D4DBE6; border-radius: 14px; display: flex; flex-direction: column; min-height: 720px">
+<div style="padding: 18px 22px; border-bottom: 1px solid #D4DBE6; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<p style="margin: 0; font-weight: 700; font-size: 18px">Chiedi alla scheda di sicurezza</p>
+<span style="font-size: 14px; color: #3A4A63">Scheda: Merck, rev. 2025</span>
+</div>
+<div style="flex: 1; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{ messages }}" as="m" hint-placeholder-count="2">
+<sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; align-self: flex-end; max-width: 80%; background: #0B1F3A; color: #FFFFFF; padding: 12px 16px; border-radius: 14px 14px 4px 14px; font-size: 17px; line-height: 1.45">{{ m.text }}</p>
+</sc-if>
+<sc-if value="{{ m.isBot }}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-start; max-width: 88%; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; background: #F1F4F8; padding: 14px 16px; border-radius: 14px 14px 14px 4px; font-size: 17px; line-height: 1.5">{{ m.text }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ m.cites }}" as="c" hint-placeholder-count="1">
+<span style="font-size: 14px; font-weight: 700; color: #0B1F3A; border: 1px solid #B8C2D3; padding: 4px 8px; border-radius: 4px">{{ c }}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<div style="padding: 16px 22px 22px; border-top: 1px solid #D4DBE6; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ suggestions }}" as="s" hint-placeholder-count="3">
+<button type="button" onClick="{{ s.ask }}" style="font: inherit; font-size: 15px; font-weight: 700; min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid #B8C2D3; background: #FFFFFF; color: #0B1F3A; cursor: pointer">{{ s.q }}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 10px">
+<label for="domanda" style="position: absolute; left: -9999px">Domanda</label>
+<input id="domanda" placeholder="Scrivi una domanda…" style="flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 0 14px; min-height: 50px; border-radius: 8px; border: 2px solid #B8C2D3; color: #0B1F3A">
+<button type="button" style="font: inherit; font-weight: 700; font-size: 17px; min-height: 50px; padding: 0 20px; border-radius: 8px; border: 0; background: #FFC400; color: #0B1F3A; cursor: pointer">Chiedi</button>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5B6577">Le risposte vengono solo dalla scheda di sicurezza e citano la sezione. Non sostituiscono la formazione.</p>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { asked: ['store'] };
+}
+renderVals() {
+const QA = {
+store: { q: 'Posso metterla vicino all’acqua ossigenata?', a: 'No. L’acetone è incompatibile con gli ossidanti forti come il perossido di idrogeno: insieme possono reagire in modo violento. Conservalo in un armadio per infiammabili, ben chiuso e lontano da fonti di calore.', cites: ['Sezione 7 · Stoccaggio', 'Sezione 10 · Incompatibilità'] },
+skin: { q: 'Mi è finito sulla mano, cosa faccio?', a: 'Togli i guanti o gli indumenti contaminati e lava la pelle con molta acqua. Se compaiono arrossamenti o screpolature, chiedi un parere medico.', cites: ['Sezione 4 · Primo soccorso'] },
+fire: { q: 'Se prende fuoco, che estintore uso?', a: 'Usa estintori a schiuma resistente all’alcol, a CO₂ o a polvere. Non usare un getto d’acqua pieno: allarga l’incendio. I vapori possono formare miscele esplosive con l’aria.', cites: ['Sezione 5 · Antincendio'] },
+spill: { q: 'Ne è caduto un litro a terra, come pulisco?', a: 'Allontana le fonti di accensione e aera il locale. Contieni il liquido con un assorbente inerte (sabbia o farina fossile), raccoglilo in un contenitore chiuso e smaltiscilo come rifiuto pericoloso.', cites: ['Sezione 6 · Rilascio accidentale', 'Sezione 13 · Smaltimento'] }
+};
+const messages = [];
+this.state.asked.forEach((k) => {
+messages.push({ isUser: true, isBot: false, text: QA[k].q, cites: [] });
+messages.push({ isUser: false, isBot: true, text: QA[k].a, cites: QA[k].cites });
+});
+const suggestions = Object.keys(QA).filter((k) => !this.state.asked.includes(k)).map((k) => ({
+q: QA[k].q,
+ask: () => this.setState({ asked: this.state.asked.concat(k) })
+}));
+return { messages, suggestions };
+}
+}
+</script>
+</body>
+</html>

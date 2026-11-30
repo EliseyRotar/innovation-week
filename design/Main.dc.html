@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>SafeZone · AI per la sicurezza chimica</title>
+<title>SafeZone · Home</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,231 +11,263 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F5F7FA}
-a{color:#0B1F3A}a:hover{color:#C8102E}
+body{margin:0;background:#07111F}
+a{color:#FFC400}a:hover{color:#FFFFFF}
+@keyframes sz-pulse{0%{box-shadow:0 0 0 0 rgba(255,196,0,.7)}70%{box-shadow:0 0 0 16px rgba(255,196,0,0)}100%{box-shadow:0 0 0 0 rgba(255,196,0,0)}}
 </style>
 </helmet>
-<div style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #0B1F3A; background: #F5F7FA; width: 100%">
+<div style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #FFFFFF; background: #07111F; width: 100%">
 
-<!-- NAV -->
-<header style="background: #0B1F3A; color: #FFFFFF">
-<nav aria-label="Principale" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<!-- HERO: scena 3D a tutto schermo -->
+<section style="position: relative; min-height: 860px; overflow: hidden; background: #0d1624">
+<sc-if value="{{ allOn }}" hint-placeholder-val="{{ true }}">
+<img src="/_blob/fce2ff0fcdfd3ad63ce8caa6804d9964" alt="Reparto chimico 3D: un operatore con casco, occhiali e guanti passa il varco SafeZone, la barriera di luce è verde" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%">
+</sc-if>
+<sc-if value="{{ someOff }}" hint-placeholder-val="{{ false }}">
+<img src="/_blob/2a031f594204013ec0cce09b00dac1b5" alt="Lo stesso varco diventa rosso: all'operatore mancano i guanti" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%">
+</sc-if>
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,17,31,0.94) 0%, rgba(7,17,31,0.75) 38%, rgba(7,17,31,0.0) 70%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(0deg, #07111F 0%, rgba(7,17,31,0) 100%)"></div>
+
+<!-- nav -->
+<header style="position: relative; z-index: 2">
+<nav aria-label="Principale" style="max-width: 1320px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
 <svg width="40" height="40" viewBox="0 0 320 320" aria-hidden="true"><polygon points="160,0 298.6,80 298.6,240 160,320 21.4,240 21.4,80" fill="#FFC400"></polygon><path d="M160 70 L240 100 L240 165 C240 213 206 246 160 266 C114 246 80 213 80 165 L80 100 Z" fill="#0B1F3A"></path><path d="M122 168 L150 197 L203 135" fill="none" stroke="#FFC400" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<span style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">SafeZone</span>
+<span style="font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 22px">SafeZone</span>
 </a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 17px">
-<a href="#problema" style="color: #E6ECF5; text-decoration: none; padding: 10px 0">Il problema</a>
-<a href="#come-funziona" style="color: #E6ECF5; text-decoration: none; padding: 10px 0">Come funziona</a>
-<a href="#team" style="color: #E6ECF5; text-decoration: none; padding: 10px 0">Il team</a>
-<a href="#demo" style="background: #FFC400; color: #0B1F3A; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 6px">Prova lo scanner</a>
+<a href="#reparto" style="color: #E6ECF5; text-decoration: none; padding: 10px 0">Il reparto</a>
+<a href="#varco" style="color: #E6ECF5; text-decoration: none; padding: 10px 0">Il varco</a>
+<a href="#demo" style="color: #E6ECF5; text-decoration: none; padding: 10px 0">Demo</a>
+<a href="#team" style="color: #E6ECF5; text-decoration: none; padding: 10px 0">Team</a>
+<div role="group" aria-label="Lingua" style="display: flex; border: 1px solid #4A5D7E; border-radius: 6px; overflow: hidden">
+<button type="button" aria-pressed="true" style="font: inherit; font-weight: 700; font-size: 15px; background: #FFFFFF; color: #0B1F3A; border: 0; padding: 8px 12px; cursor: pointer">IT</button>
+<button type="button" aria-pressed="false" style="font: inherit; font-weight: 700; font-size: 15px; background: transparent; color: #E6ECF5; border: 0; padding: 8px 12px; cursor: pointer">EN</button>
+</div>
+<a href="Scanner.dc.html" style="background: #FFC400; color: #0B1F3A; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 6px">Prova lo scanner</a>
 </div>
 </nav>
 </header>
 
-<!-- HERO -->
-<section id="top" style="background: #0B1F3A; color: #FFFFFF; overflow: hidden">
-<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div id="top" style="position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 80px 32px 64px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; min-height: 700px; box-sizing: border-box">
+<div style="flex: 1 1 540px; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 26px">
 <p style="margin: 0; display: flex; align-items: center; gap: 10px; color: #FFC400; font-weight: 700; font-size: 17px">
 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 12 L12 22 L2 12 Z" fill="none" stroke="#FFC400" stroke-width="2.5"></path></svg>
-Innovation Week 2026/27 con BASF · ITI Marconi Dalmine</p>
-<h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(40px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.02em">Capire un pericolo chimico in tre secondi.</h1>
-<p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: #D5DDEA; max-width: 34em">SafeZone controlla casco, occhiali e guanti all'ingresso del reparto e spiega le etichette di pericolo in parole semplici, citando sempre la scheda di sicurezza ufficiale.</p>
+Innovation Week 2026/27 con BASF</p>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(44px, 5.4vw, 80px); line-height: 1.0; letter-spacing: -0.02em">Capire un pericolo chimico in tre secondi.</h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; color: #D5DDEA; max-width: 32em">Un varco con l'AI controlla casco, occhiali e guanti. Uno scanner legge l'etichetta e ti spiega i rischi citando la scheda di sicurezza.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#demo" style="background: #FFC400; color: #0B1F3A; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 26px; border-radius: 6px">Prova lo scanner</a>
-<a href="#come-funziona" style="color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 24px; border-radius: 6px; border: 2px solid #4A5D7E">Come funziona</a>
+<a href="Scanner.dc.html" style="background: #FFC400; color: #0B1F3A; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 26px; border-radius: 6px">Prova lo scanner</a>
+<a href="#reparto" style="color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 24px; border-radius: 6px; border: 2px solid rgba(255,255,255,0.4)">Entra nel reparto</a>
 </div>
 </div>
-<!-- visual: rombo di pericolo con scudo (nel sito vero: modello 3D che ruota) -->
-<div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
-<div style="position: relative; width: 420px; max-width: 100%; aspect-ratio: 1 / 1">
-<div style="position: absolute; inset: 12%; transform: rotate(45deg); background: #FFFFFF; border: 22px solid #C8102E; border-radius: 18px; box-shadow: 0 40px 80px rgba(0,0,0,0.35)"></div>
-<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
-<svg width="46%" viewBox="0 0 320 320" role="img" aria-label="Scudo SafeZone"><polygon points="160,0 298.6,80 298.6,240 160,320 21.4,240 21.4,80" fill="#0B1F3A"></polygon><polygon points="160,26 276,93 276,227 160,294 44,227 44,93" fill="none" stroke="#FFC400" stroke-width="10"></polygon><path d="M160 78 L232 104 L232 162 C232 206 202 236 160 254 C118 236 88 206 88 162 L88 104 Z" fill="#FFC400"></path><path d="M124 164 L150 192 L200 132" fill="none" stroke="#0B1F3A" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+
+<!-- pannello interattivo: togli un DPI -->
+<div style="flex: 0 1 360px; min-width: 0; background: rgba(7,17,31,0.82); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(8px)">
+<p style="margin: 0; font-weight: 700; font-size: 18px">Prova tu: togli un DPI all'operatore</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ ppe }}" as="item" hint-placeholder-count="3">
+<button type="button" onClick="{{ item.toggle }}" aria-pressed="{{ item.on }}" style="font: inherit; font-weight: 700; font-size: 16px; min-height: 44px; padding: 0 16px; border-radius: 6px; cursor: pointer; color: #FFFFFF; border: 2px solid {{ item.border }}; background: {{ item.bg }}">{{ item.label }}</button>
+</sc-for>
 </div>
-<div style="position: absolute; left: -4%; top: 14%; background: #FFFFFF; color: #0B1F3A; border-radius: 8px; padding: 10px 14px; font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.25)">
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Casco</div>
-<div style="position: absolute; right: -2%; top: 40%; background: #FFFFFF; color: #0B1F3A; border-radius: 8px; padding: 10px 14px; font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.25)">
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Occhiali</div>
-<div style="position: absolute; left: 6%; bottom: 8%; background: #C8102E; color: #FFFFFF; border-radius: 8px; padding: 10px 14px; font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.25)">
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 L17 17 M17 7 L7 17" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>Guanti mancanti</div>
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; padding: 12px 14px; border-radius: 8px; color: {{ statusColor }}; background: {{ statusBg }}">
+<span style="width: 14px; height: 14px; border-radius: 50%; background: currentColor; flex: none"></span>
+<span>{{ statusText }}</span>
+</div>
+<p style="margin: 0; font-size: 15px; color: #B8C4D6">Nel sito vero la scena è 3D: puoi girarci intorno e il varco reagisce dal vivo.</p>
+</div>
+</div>
+</section>
+
+<!-- RIGA DI PERICOLO -->
+<div aria-hidden="true" style="height: 14px; background: repeating-linear-gradient(135deg, #FFC400 0 22px, #111418 22px 44px)"></div>
+
+<!-- IL REPARTO: tour a tappe -->
+<section id="reparto" style="background: #07111F">
+<div style="max-width: 1320px; margin: 0 auto; padding: 112px 32px 48px; display: flex; flex-direction: column; gap: 20px; max-width: 1320px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.015em; max-width: 14em">Un giro nel reparto, dove ogni errore costa caro.</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #B8C4D6; max-width: 38em">Scorrendo la pagina la camera attraversa il magazzino. Tocca i punti gialli per scoprire cosa c'è dentro i fusti e come SafeZone ti aiuta.</p>
+</div>
+
+<!-- tappa 1 -->
+<div style="max-width: 1320px; margin: 0 auto; padding: 32px 32px 64px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 640px; min-width: 0; position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: #0d1624">
+<img src="/_blob/cf385fe6e76228c73b742f93f0b9d7a9" alt="Fusti da 200 litri su pallet, con i cartelli di pericolo infiammabile alle pareti" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: absolute; left: 58%; top: 60%">
+<span aria-hidden="true" style="display: block; width: 22px; height: 22px; border-radius: 50%; background: #FFC400; border: 4px solid #07111F; animation: sz-pulse 2s infinite"></span>
+</div>
+<div style="position: absolute; left: 62%; top: 30%; width: 280px; background: #FFFFFF; color: #0B1F3A; border-radius: 10px; padding: 16px; display: flex; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.4)">
+<img src="/_blob/1e59686d2841de8c1e58528089db79c2" alt="Pittogramma GHS02, infiammabile" style="width: 64px; height: 64px; flex: none">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-weight: 700; font-size: 17px">Acetone · fusto 200 L</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #3A4A63">H225: i vapori prendono fuoco facilmente. Mai vicino a ossidanti.</p>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-weight: 700; color: #FFC400; font-size: 17px">Tappa 1 · Stoccaggio fusti</p>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 34px; line-height: 1.1">Venti fusti, quattro sostanze diverse.</h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D5DDEA">Da lontano sembrano tutti uguali. Il pittogramma dice se brucia, se corrode o se è tossico: SafeZone lo riconosce e ti dice cosa fare.</p>
+</div>
+</div>
+
+<!-- tappa 2 -->
+<div style="max-width: 1320px; margin: 0 auto; padding: 32px 32px 112px; display: flex; flex-wrap: wrap-reverse; gap: 40px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-weight: 700; color: #FFC400; font-size: 17px">Tappa 2 · Scaffale dei reagenti</p>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 34px; line-height: 1.1">L'etichetta è lì. Ma chi la legge davvero?</h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D5DDEA">Una scheda di sicurezza ha sedici sezioni. Con SafeZone inquadri la tanica e chiedi: "posso metterla vicino alla candeggina?"</p>
+<a href="Scanner.dc.html" style="align-self: flex-start; font-weight: 700; font-size: 18px; color: #FFC400">Prova a chiederlo allo scanner</a>
+</div>
+<div style="flex: 1 1 640px; min-width: 0; position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; background: #0d1624">
+<img src="/_blob/dc804e31a455a02806c430393ce97243" alt="Scaffali metallici con taniche e flaconi di prodotti chimici" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: absolute; left: 30%; top: 52%">
+<span aria-hidden="true" style="display: block; width: 22px; height: 22px; border-radius: 50%; background: #FFC400; border: 4px solid #07111F; animation: sz-pulse 2s infinite"></span>
+</div>
+<div style="position: absolute; left: 36%; top: 16%; width: 280px; background: #FFFFFF; color: #0B1F3A; border-radius: 10px; padding: 16px; display: flex; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.4)">
+<img src="/_blob/b2e8369923f11e5dfe19ccbef7b0c30d" alt="Pittogramma GHS05, corrosivo" style="width: 64px; height: 64px; flex: none">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-weight: 700; font-size: 17px">Ipoclorito di sodio</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #3A4A63">Con un acido libera cloro gassoso (EUH031). Tienili su scaffali separati.</p>
+</div>
 </div>
 </div>
 </div>
 </section>
 
-<!-- PROBLEMA -->
-<section id="problema" style="background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 16px; max-width: 40em">
-<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.015em">In un reparto chimico basta un attimo.</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #3A4A63">Dimentichi gli occhiali. Non riconosci un simbolo. Non hai tempo di leggere una scheda di sicurezza di sedici sezioni. Questi numeri dicono quanto conta.</p>
+<!-- DATI -->
+<section style="background: #0B1F3A">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; border-left: 4px solid #C8102E; padding-left: 22px">
+<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 72px; line-height: 1">2.082</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #D5DDEA">infortuni denunciati nella chimica italiana nel 2024</p>
+<p style="margin: 0; font-size: 15px; color: #8FA0BA">Fonte: INAIL</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 3px solid #0B1F3A">
-<div style="padding: 28px 28px 28px 0; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #D4DBE6">
-<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 56px; line-height: 1; color: #C8102E">2.082</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.45">infortuni denunciati nell'industria chimica italiana nel 2024</p>
-<p style="margin: 0; font-size: 15px; color: #5B6577">Fonte: INAIL</p>
+<div style="display: flex; flex-direction: column; gap: 10px; border-left: 4px solid #FFC400; padding-left: 22px">
+<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 72px; line-height: 1">933</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #D5DDEA">stabilimenti a rischio di incidente rilevante in Italia</p>
+<p style="margin: 0; font-size: 15px; color: #8FA0BA">Fonte: ISPRA, 2024</p>
 </div>
-<div style="padding: 28px 28px 28px 0; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #D4DBE6">
-<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 56px; line-height: 1; color: #0B1F3A">933</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.45">stabilimenti a rischio di incidente rilevante in Italia</p>
-<p style="margin: 0; font-size: 15px; color: #5B6577">Fonte: ISPRA, 2024</p>
-</div>
-<div style="padding: 28px 28px 28px 0; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #D4DBE6">
-<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 56px; line-height: 1; color: #0B1F3A">16</p>
-<p style="margin: 0; font-size: 18px; line-height: 1.45">sezioni in ogni scheda di sicurezza: troppe da leggere in un'emergenza</p>
-<p style="margin: 0; font-size: 15px; color: #5B6577">Regolamento REACH, allegato II</p>
-</div>
+<div style="display: flex; flex-direction: column; gap: 10px; border-left: 4px solid #FFFFFF; padding-left: 22px">
+<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 72px; line-height: 1">16</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.45; color: #D5DDEA">sezioni in ogni scheda di sicurezza: troppe in un'emergenza</p>
+<p style="margin: 0; font-size: 15px; color: #8FA0BA">Regolamento REACH, allegato II</p>
 </div>
 </div>
 </section>
 
-<!-- COME FUNZIONA -->
-<section id="come-funziona" style="background: #F5F7FA">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
-<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.015em; max-width: 18em">Tre strumenti, un solo obiettivo: tornare a casa sani.</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-
-<article style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border-radius: 10px; border: 1px solid #D4DBE6; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: #0B1F3A; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<div style="background: #13294A; border-radius: 6px; height: 150px; position: relative; overflow: hidden">
-<div style="position: absolute; left: 50%; top: 18px; width: 70px; height: 70px; margin-left: -35px; border-radius: 50%; background: #2C4467"></div>
-<div style="position: absolute; left: 50%; top: 92px; width: 130px; height: 80px; margin-left: -65px; border-radius: 40px 40px 0 0; background: #2C4467"></div>
-<div style="position: absolute; left: 50%; top: 10px; width: 90px; height: 86px; margin-left: -45px; border: 3px solid #FFC400; border-radius: 6px"></div>
-</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<span style="background: #1F8A4C; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 6px 10px; border-radius: 4px">Casco</span>
-<span style="background: #1F8A4C; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 6px 10px; border-radius: 4px">Occhiali</span>
-<span style="background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 14px; padding: 6px 10px; border-radius: 4px">Guanti</span>
-</div>
-</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 24px">Il varco</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3A4A63">Una webcam all'ingresso riconosce casco, occhiali e guanti in un secondo. Se manca qualcosa, la luce resta rossa.</p>
-</div>
-</article>
-
-<article style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border-radius: 10px; border: 1px solid #D4DBE6; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: #FFC400; padding: 24px; display: flex; justify-content: center">
-<div style="width: 150px; background: #FFFFFF; border: 6px solid #0B1F3A; border-radius: 22px; padding: 14px 10px; display: flex; flex-direction: column; gap: 8px; align-items: center">
-<div style="width: 46px; height: 46px; transform: rotate(45deg); border: 5px solid #C8102E; border-radius: 4px; margin: 8px 0"></div>
-<div style="height: 8px; width: 90%; background: #0B1F3A; border-radius: 4px"></div>
-<div style="height: 8px; width: 70%; background: #B8C2D3; border-radius: 4px"></div>
-<div style="height: 8px; width: 80%; background: #B8C2D3; border-radius: 4px"></div>
-</div>
-</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 24px">Lo scanner di etichette</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3A4A63">Inquadri un fusto: l'AI riconosce i pittogrammi e ti dice cosa rischi e cosa indossare. Risponde solo dalla scheda di sicurezza.</p>
-</div>
-</article>
-
-<article style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border-radius: 10px; border: 1px solid #D4DBE6; overflow: hidden; display: flex; flex-direction: column">
-<div style="background: #E6ECF5; padding: 24px; display: flex; align-items: flex-end; gap: 10px; height: 198px; box-sizing: border-box">
-<div style="flex: 1; height: 40%; background: #0B1F3A; border-radius: 4px 4px 0 0"></div>
-<div style="flex: 1; height: 62%; background: #0B1F3A; border-radius: 4px 4px 0 0"></div>
-<div style="flex: 1; height: 48%; background: #0B1F3A; border-radius: 4px 4px 0 0"></div>
-<div style="flex: 1; height: 30%; background: #0B1F3A; border-radius: 4px 4px 0 0"></div>
-<div style="flex: 1; height: 18%; background: #FFC400; border-radius: 4px 4px 0 0"></div>
-</div>
-<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 24px">La dashboard</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3A4A63">Il responsabile della sicurezza vede i quasi-incidenti segnalati e dove servono più controlli, giorno per giorno.</p>
-</div>
-</article>
-</div>
-</div>
-</section>
-
-<!-- DEMO SCANNER -->
-<section id="demo" style="background: #0B1F3A; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<!-- IL VARCO, PEZZO PER PEZZO -->
+<section id="varco" style="background: #0B1F3A; border-top: 1px solid #1d3354">
+<div style="max-width: 1320px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.015em">Chiedi alla scheda di sicurezza.</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #D5DDEA">Scegli una sostanza e fai una domanda. Ogni risposta indica la sezione della scheda da cui arriva, così puoi controllarla.</p>
-<label for="sostanza" style="font-weight: 700; font-size: 17px">Sostanza</label>
-<select id="sostanza" style="font: inherit; font-size: 18px; padding: 14px; border-radius: 6px; border: 2px solid #4A5D7E; background: #13294A; color: #FFFFFF">
-<option>Acetone</option>
-<option>Acido solforico 96%</option>
-<option>Ipoclorito di sodio</option>
-</select>
-<label for="domanda" style="font-weight: 700; font-size: 17px">Domanda</label>
-<input id="domanda" value="Posso stoccarlo vicino all'acqua ossigenata?" style="font: inherit; font-size: 18px; padding: 14px; border-radius: 6px; border: 2px solid #4A5D7E; background: #13294A; color: #FFFFFF">
-<button type="button" style="align-self: flex-start; font: inherit; font-weight: 700; font-size: 18px; background: #FFC400; color: #0B1F3A; border: 0; padding: 16px 26px; border-radius: 6px; cursor: pointer">Chiedi</button>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.015em">Il varco, pezzo per pezzo.</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #D5DDEA">Lo costruiamo noi: guscio stampato in 3D a scuola, un Raspberry Pi 4 che fa girare l'AI senza internet, una camera e un semaforo. Scorri e il varco si apre.</p>
+<ol style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; border-top: 1px solid #2C4467">
+<li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2C4467; font-size: 18px"><span style="font-weight: 700; color: #FFC400; width: 28px">1</span>Camera: riconosce casco, occhiali e guanti</li>
+<li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2C4467; font-size: 18px"><span style="font-weight: 700; color: #FFC400; width: 28px">2</span>Raspberry Pi 4: l'AI gira in locale, nessuna immagine salvata</li>
+<li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2C4467; font-size: 18px"><span style="font-weight: 700; color: #FFC400; width: 28px">3</span>Schermo e semaforo LED: verde, entri; rosso, ti dice cosa manca</li>
+<li style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #2C4467; font-size: 18px"><span style="font-weight: 700; color: #FFC400; width: 28px">4</span>Guscio in PETG stampato in 3D e base in acciaio</li>
+</ol>
 </div>
-<div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #0B1F3A; border-radius: 10px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; align-items: center; gap: 16px">
-<div style="width: 56px; height: 56px; flex: none; transform: rotate(45deg); border: 6px solid #C8102E; border-radius: 4px; display: flex; align-items: center; justify-content: center">
-<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="transform: rotate(-45deg)"><path d="M12 3 C15 8 17 10 17 14 A5 5 0 0 1 7 14 C7 11 9 9 10 6 C11 8 12 9 12 3 Z" fill="#0B1F3A"></path></svg>
-</div>
-<div>
-<p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 26px">Acetone</p>
-<p style="margin: 0; font-size: 16px; color: #5B6577">Pericolo · liquido e vapori facilmente infiammabili (H225)</p>
-</div>
-</div>
-<p style="margin: 0; font-size: 19px; line-height: 1.55"><strong>No.</strong> L'acetone va tenuto lontano dagli agenti ossidanti forti, come l'acqua ossigenata concentrata: insieme possono reagire in modo violento. Conservalo in un armadio per infiammabili, ben chiuso e ventilato.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="background: #E6ECF5; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">Occhiali a mascherina</span>
-<span style="background: #E6ECF5; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">Guanti in gomma butilica</span>
-<span style="background: #E6ECF5; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">Lontano da fiamme</span>
-</div>
-<p style="margin: 0; font-size: 15px; color: #5B6577; border-top: 1px solid #D4DBE6; padding-top: 14px">Fonte: scheda di sicurezza, sezioni 7 (stoccaggio) e 10 (incompatibilità). Esempio dimostrativo: verifica sempre la scheda del tuo fornitore.</p>
+<div style="flex: 1 1 600px; min-width: 0; position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 7 / 5; background: #0B1F3A">
+<img src="/_blob/874e591ae3a3260ab9e743dcdfc3afee" alt="Vista esplosa del varco SafeZone: testa con camera, guscio frontale con schermo e semaforo, Raspberry Pi, guscio posteriore e base" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; left: 44%; top: 11%; background: #FFC400; color: #0B1F3A; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">1 · Camera</span>
+<span style="position: absolute; left: 80%; top: 44%; background: #FFC400; color: #0B1F3A; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">2 · Raspberry Pi 4</span>
+<span style="position: absolute; left: 18%; top: 56%; background: #FFC400; color: #0B1F3A; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">3 · Schermo e LED</span>
+<span style="position: absolute; left: 60%; top: 74%; background: #FFC400; color: #0B1F3A; font-weight: 700; font-size: 15px; padding: 6px 10px; border-radius: 4px">4 · Guscio 3D</span>
 </div>
 </div>
 </section>
 
-<!-- PERCHE BASF -->
-<section style="background: #FFC400">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
-<h2 style="flex: 1 1 360px; min-width: 0; margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(34px, 4vw, 56px); line-height: 1.02; letter-spacing: -0.02em">“Health and safety first.”</h2>
+<!-- DEMO -->
+<section id="demo" style="background: #F5F7FA; color: #0B1F3A">
+<div style="max-width: 1320px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.015em">Tre demo, tutte funzionanti.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<a href="Varco.dc.html" style="text-decoration: none; color: #0B1F3A; background: #FFFFFF; border: 1px solid #D4DBE6; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/_blob/30253f607480a9c45f5ced5c5549eed8" alt="" style="width: 100%; height: 240px; object-fit: cover; display: block; background: #0B1F3A">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 26px">Varco DPI</p><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3A4A63">Accendi la webcam: l'AI riconosce casco, occhiali e guanti direttamente nel tuo browser.</p></div>
+</a>
+<a href="Scanner.dc.html" style="text-decoration: none; color: #0B1F3A; background: #FFFFFF; border: 1px solid #D4DBE6; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/_blob/78c792bd1e1d221b64ee2bda203d5761" alt="" style="width: 100%; height: 240px; object-fit: cover; display: block">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 26px">Scanner di etichette</p><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3A4A63">Fotografa un'etichetta e chiedi qualsiasi cosa: risponde solo dalla scheda di sicurezza.</p></div>
+</a>
+<a href="Dashboard.dc.html" style="text-decoration: none; color: #0B1F3A; background: #FFFFFF; border: 1px solid #D4DBE6; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<img src="/_blob/00d61fd890c81fee0968599ad932e090" alt="" style="width: 100%; height: 240px; object-fit: cover; display: block">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: 26px">Dashboard sicurezza</p><p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3A4A63">Cosa vede il responsabile: passaggi al varco, DPI mancanti, quasi-incidenti sulla mappa.</p></div>
+</a>
+</div>
+</div>
+</section>
+
+<!-- BASF -->
+<section style="background: #FFC400; color: #0B1F3A">
+<div style="max-width: 1320px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<h2 style="flex: 1 1 420px; min-width: 0; margin: 0; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.0; letter-spacing: -0.02em">“Health and safety first.”</h2>
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; font-size: 20px; line-height: 1.55">
-<p style="margin: 0">È uno dei valori di BASF, il più grande gruppo chimico al mondo. Il suo stabilimento di Zingonia è a dieci chilometri dalla nostra scuola.</p>
+<p style="margin: 0">È uno dei valori di BASF, il più grande gruppo chimico al mondo, con uno stabilimento a Zingonia, a dieci chilometri dalla nostra scuola.</p>
 <p style="margin: 0">A novembre il nostro project manager ha vinto l'Hackathon BASF: il premio è un tirocinio proprio a Zingonia. Lì porteremo SafeZone per i primi test sul campo.</p>
 </div>
 </div>
 </section>
 
-<!-- TEAM -->
-<section id="team" style="background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
-<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.015em">Team Catalyst</h2>
+<!-- TEAM + TEMPI -->
+<section id="team" style="background: #07111F">
+<div style="max-width: 1320px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">Team Catalyst</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px 24px">
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #0B1F3A; color: #FFC400; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">ER</div><p style="margin: 8px 0 0; font-weight: 700; font-size: 19px">Elisey Rotar</p><p style="margin: 0; font-size: 16px; color: #5B6577">5BI · project manager e AI. Vincitore dell'Hackathon BASF 2026</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #0B1F3A; color: #FFC400; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">AV</div><p style="margin: 8px 0 0; font-weight: 700; font-size: 19px">Andrea Valente</p><p style="margin: 0; font-size: 16px; color: #5B6577">5BI · backend e assistente delle schede</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #0B1F3A; color: #FFC400; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">MG</div><p style="margin: 8px 0 0; font-weight: 700; font-size: 19px">Manuel Greco</p><p style="margin: 0; font-size: 16px; color: #5B6577">5BI · hardware, Raspberry Pi e stampa 3D</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #0B1F3A; color: #FFC400; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">AT</div><p style="margin: 8px 0 0; font-weight: 700; font-size: 19px">Aimen Tafihi</p><p style="margin: 0; font-size: 16px; color: #5B6577">4BI · design, app e sito</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #0B1F3A; color: #FFC400; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">CB</div><p style="margin: 8px 0 0; font-weight: 700; font-size: 19px">Cristian Babaianu</p><p style="margin: 0; font-size: 16px; color: #5B6577">3BI · ricerca, interviste e video</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #FFC400; color: #0B1F3A; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">ER</div><p style="margin: 10px 0 0; font-weight: 700; font-size: 19px">Elisey Rotar</p><p style="margin: 0; font-size: 16px; color: #B8C4D6">5BI · project manager e AI · vincitore dell'Hackathon BASF 2026</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #FFC400; color: #0B1F3A; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">AV</div><p style="margin: 10px 0 0; font-weight: 700; font-size: 19px">Andrea Valente</p><p style="margin: 0; font-size: 16px; color: #B8C4D6">5BI · backend e assistente delle schede</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #FFC400; color: #0B1F3A; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">MG</div><p style="margin: 10px 0 0; font-weight: 700; font-size: 19px">Manuel Greco</p><p style="margin: 0; font-size: 16px; color: #B8C4D6">5BI · hardware, Raspberry Pi e stampa 3D</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #FFC400; color: #0B1F3A; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">AT</div><p style="margin: 10px 0 0; font-weight: 700; font-size: 19px">Aimen Tafihi</p><p style="margin: 0; font-size: 16px; color: #B8C4D6">4BI · design, app e sito</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="width: 72px; height: 72px; border-radius: 50%; background: #FFC400; color: #0B1F3A; display: flex; align-items: center; justify-content: center; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px">CB</div><p style="margin: 10px 0 0; font-weight: 700; font-size: 19px">Cristian Babaianu</p><p style="margin: 0; font-size: 16px; color: #B8C4D6">3BI · ricerca, interviste e video</p></div>
 </div>
 </div>
-</section>
-
-<!-- TEMPI -->
-<section style="background: #F5F7FA">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
-<h2 style="margin: 0; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 800; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.015em">Dal prototipo al Marconi's Day</h2>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 3px solid #0B1F3A">
-<li style="padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; color: #C8102E; font-size: 16px">Dicembre</p><p style="margin: 0; font-size: 19px; line-height: 1.45">Primo modello AI che riconosce i DPI</p></li>
-<li style="padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; color: #C8102E; font-size: 16px">Gennaio – marzo</p><p style="margin: 0; font-size: 19px; line-height: 1.45">App, scanner di etichette e varco su Raspberry Pi</p></li>
-<li style="padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; color: #C8102E; font-size: 16px">Aprile – maggio</p><p style="margin: 0; font-size: 19px; line-height: 1.45">Test con operatori e tecnici di laboratorio</p></li>
-<li style="padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; color: #C8102E; font-size: 16px">Marconi's Day</p><p style="margin: 0; font-size: 19px; line-height: 1.45">Varco e scanner dal vivo allo stand: venite a provarli</p></li>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 3px solid #FFC400">
+<li style="padding: 24px 24px 0 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; color: #FFC400; font-size: 16px">Dicembre</p><p style="margin: 0; font-size: 19px; line-height: 1.45">Primo modello AI che riconosce i DPI</p></li>
+<li style="padding: 24px 24px 0 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; color: #FFC400; font-size: 16px">Gennaio – marzo</p><p style="margin: 0; font-size: 19px; line-height: 1.45">Scanner, chat e varco su Raspberry Pi</p></li>
+<li style="padding: 24px 24px 0 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; color: #FFC400; font-size: 16px">Aprile – maggio</p><p style="margin: 0; font-size: 19px; line-height: 1.45">Test con operatori e tecnici a Zingonia</p></li>
+<li style="padding: 24px 24px 0 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; color: #FFC400; font-size: 16px">Marconi's Day</p><p style="margin: 0; font-size: 19px; line-height: 1.45">Varco e scanner dal vivo allo stand</p></li>
 </ol>
 </div>
 </section>
 
-<footer style="background: #0B1F3A; color: #D5DDEA">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 1.5">
-<p style="margin: 0">Team Catalyst · ITI G. Marconi, Dalmine · Innovation Week 2026/27</p>
-<p style="margin: 0">Progetto scolastico realizzato in collaborazione con BASF. Le risposte dell'AI non sostituiscono la formazione sulla sicurezza.</p>
+<footer style="background: #040B15; color: #8FA0BA">
+<div style="max-width: 1320px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 1.5">
+<p style="margin: 0">Team Catalyst · ITI G. Marconi, Dalmine · Innovation Week 2026/27 con BASF</p>
+<p style="margin: 0">Modelli 3D: Poly Haven (CC0). Pittogrammi GHS: UNECE. Progetto scolastico: le risposte dell'AI non sostituiscono la formazione.</p>
 </div>
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6200}}'>
 class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { helmet: true, goggles: true, gloves: true };
+}
 renderVals() {
-return {};
+const s = this.state;
+const keys = [['helmet', 'Casco'], ['goggles', 'Occhiali'], ['gloves', 'Guanti']];
+const ppe = keys.map(([k, label]) => ({
+label: (s[k] ? '✓ ' : '✕ ') + label,
+on: s[k] ? 'true' : 'false',
+toggle: () => this.setState({ [k]: !s[k] }),
+border: s[k] ? '#1F8A4C' : '#C8102E',
+bg: s[k] ? '#1F8A4C' : 'transparent'
+}));
+const allOn = s.helmet && s.goggles && s.gloves;
+const missing = keys.filter(([k]) => !s[k]).map(([, l]) => l.toLowerCase()).join(', ');
+return {
+ppe,
+allOn,
+someOff: !allOn,
+statusText: allOn ? 'Accesso consentito' : 'Stop: mancano ' + missing,
+statusColor: allOn ? '#3DFF8A' : '#FF5C70',
+statusBg: allOn ? 'rgba(31,138,76,0.18)' : 'rgba(200,16,46,0.2)'
+};
 }
 }
 </script>

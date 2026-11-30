@@ -90,6 +90,17 @@ Critica onesta: esistono già varchi DPI commerciali (Intenseye, Protex AI). **L
 - Piano tecnico completo in `docs/PIANO_SITO.md`. Ricerche in `docs/ricerche/` (3D, AI e backend, deploy).
 - Progetto Pages creato: **safezone-ai** → https://safezone-ai.pages.dev (`safezone.pages.dev` era già preso da qualcun altro).
 
+## 6d. Schermate v2 su Claude Design (30/11): in attesa di approvazione
+Artifact: https://claude.ai/artifact/CHoGEVF1WrDTAP5QTCU9C3. Copia locale in `design/`, render in `design/render/`.
+
+Tavole:
+- **Home** desktop e telefono: hero con la scena 3D vera; pannello "togli un DPI" interattivo (la scena passa dal varco verde a quello rosso); tour a tappe (fusti, scaffale) con hotspot; dati; varco esploso con i pezzi numerati; tre demo; BASF e hackathon; team; tempi.
+- **Varco**: webcam con riquadri dei DPI, semaforo, checklist con le percentuali, scelta del reparto.
+- **Scanner** desktop e telefono: foto dell'etichetta con pittogrammi riquadrati, scheda della sostanza, chat con citazioni delle sezioni (i suggerimenti aggiungono domanda e risposta).
+- **Dashboard**: indicatori, mappa dall'alto con i quasi-incidenti, eventi, DPI mancanti per ora (dati simulati).
+
+I render vengono da `sito/src/Preview.jsx` (`npx vite preview` più lo script Playwright con swiftshader).
+
 ## 7. Prossimi passi
 1. Risposte dell'utente e risultati delle ricerche → piano tecnico del sito v2.
 2. Progetto delle schermate su Claude Design (stesso artifact).

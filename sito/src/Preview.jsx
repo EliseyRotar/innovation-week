@@ -45,7 +45,7 @@ export default function Preview() {
           <>
             <ambientLight intensity={0.25} />
             <directionalLight position={[3, 6, 8]} intensity={0.6} color="#cfe0ff" />
-            <Reparto gateState={state} worker={q.get('worker') !== '0'} ppe={{ helmet: q.get('helmet') !== '0', goggles: q.get('goggles') !== '0', gloves: q.get('gloves') !== '0', coat: true }} />
+            <Reparto gateState={state} worker={q.get('worker') !== '0'} workerZ={Number(q.get('wz') || 3.1)} ppe={{ helmet: q.get('helmet') !== '0', goggles: q.get('goggles') !== '0', gloves: q.get('gloves') !== '0', coat: true }} />
           </>
         ) : (
           <>

@@ -58,6 +58,15 @@ function Walls() {
       <mesh position={[0, 3, -11]} receiveShadow><planeGeometry args={[18, 6]} />{mat}</mesh>
       <mesh position={[-7, 3, -3]} rotation={[0, Math.PI / 2, 0]} receiveShadow><planeGeometry args={[18, 6]} />{mat}</mesh>
       <mesh position={[7, 3, -3]} rotation={[0, -Math.PI / 2, 0]} receiveShadow><planeGeometry args={[18, 6]} />{mat}</mesh>
+      {/* parete d'ingresso con portone sezionale */}
+      <mesh position={[0, 3, 8]} rotation={[0, Math.PI, 0]} receiveShadow><planeGeometry args={[18, 6]} />{mat}</mesh>
+      <mesh position={[0, 1.75, 7.98]} rotation={[0, Math.PI, 0]}><planeGeometry args={[4.2, 3.5]} /><meshStandardMaterial color="#3d4652" metalness={0.5} roughness={0.45} /></mesh>
+      {[0.5, 1.0, 1.5, 2.0, 2.5, 3.0].map((y) => (
+        <mesh key={y} position={[0, y, 7.97]} rotation={[0, Math.PI, 0]}><planeGeometry args={[4.2, 0.03]} /><meshStandardMaterial color="#2a313b" /></mesh>
+      ))}
+      {[-2.2, 2.2].map((x) => (
+        <mesh key={x} position={[x, 1.75, 7.96]} rotation={[0, Math.PI, 0]}><planeGeometry args={[0.18, 3.6]} /><meshStandardMaterial color="#FFC400" /></mesh>
+      ))}
       {/* fascia gialla di sicurezza sulle pareti */}
       <mesh position={[0, 1.05, -10.99]}><planeGeometry args={[18, 0.12]} /><meshStandardMaterial color="#FFC400" /></mesh>
       {/* travi del soffitto */}
@@ -191,7 +200,7 @@ function LightCurtain({ ok }) {
   );
 }
 
-export default function Reparto({ gateState = 'ok', gateExplode = 0, ppe = { helmet: true, goggles: true, gloves: true, coat: true }, worker = true }) {
+export default function Reparto({ gateState = 'ok', gateExplode = 0, ppe = { helmet: true, goggles: true, gloves: true, coat: true }, worker = true, workerZ = 3.1 }) {
   return (
     <group>
       <Floor />
@@ -210,7 +219,7 @@ export default function Reparto({ gateState = 'ok', gateExplode = 0, ppe = { hel
       <Varco position={[-1.05, 0, 2.3]} rotation={[0, 0.25, 0]} state={gateState} explode={gateExplode} />
       <Varco position={[1.05, 0, 2.3]} rotation={[0, -0.25, 0]} state={gateState} explode={gateExplode} />
       <LightCurtain ok={gateState === 'ok'} />
-      {worker && <Operatore position={[0, 0, 3.1]} rotation={[0, Math.PI, 0]} {...ppe} />}
+      {worker && <Operatore position={[0, 0, workerZ]} rotation={[0, Math.PI, 0]} {...ppe} />}
     </group>
   );
 }
