@@ -1,31 +1,34 @@
-// Il varco SafeZone che si apre in vista esplosa (prop `explode`: ref con valore 0..1 dallo scroll).
-import { Suspense, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, OrbitControls, ContactShadows, AdaptiveDpr } from '@react-three/drei';
-import { EffectComposer, Bloom, SMAA } from '@react-three/postprocessing';
+// Il varco SafeZone in vista esplosa, comandato da un cursore (prop `explode` 0..1).
+// Leggera: luci generate nel codice, nessun post-processing, pausa quando è fuori schermo.
+import { useEffect, useRef, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import Varco from './Varco.jsx';
 
-function Watch({ explode, onLabels }) {
-  useFrame(() => onLabels(explode.current > 0.45));
-  return null;
-}
-
 export default function VarcoScene({ explode, partLabels }) {
-  const [labels, setLabels] = useState(false);
+  const wrap = useRef(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.01 });
+    if (wrap.current) io.observe(wrap.current);
+    return () => io.disconnect();
+  }, []);
   return (
-    <Canvas dpr={[1, 1.75]} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }} camera={{ fov: 30, position: [1.9, 1.45, 3.6], near: 0.05, far: 30 }}>
-      <AdaptiveDpr pixelated />
-      <Suspense fallback={null}>
-        <Environment files="/hdri/industrial_pipe_and_valve_01_1k.hdr" environmentIntensity={0.9} />
+    <div ref={wrap} style={{ position: 'absolute', inset: 0, touchAction: 'pan-y' }}>
+      <Canvas frameloop={visible ? 'always' : 'never'} dpr={[1, 1.5]} gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
+        camera={{ fov: 30, position: [1.9, 1.45, 3.6], near: 0.05, far: 30 }}>
+        <ambientLight intensity={0.35} />
         <directionalLight position={[2, 3, 2]} intensity={2.2} />
         <directionalLight position={[-3, 1, -2]} intensity={1.2} color="#FFC400" />
-        <Varco explode={explode} labels={labels} partLabels={partLabels} />
-        <ContactShadows position={[0, 0, 0]} opacity={0.6} scale={3} blur={2.5} far={1.5} />
-      </Suspense>
-      <Watch explode={explode} onLabels={(v) => v !== labels && setLabels(v)} />
-      <OrbitControls target={[0.1, 1.0, 0]} enableZoom={false} enablePan={false} minPolarAngle={0.9} maxPolarAngle={1.75} />
-      <EffectComposer multisampling={0}><Bloom luminanceThreshold={0.95} intensity={0.7} mipmapBlur /><SMAA /></EffectComposer>
-    </Canvas>
+        <Environment resolution={128} frames={1}>
+          <Lightformer intensity={2} position={[0, 4, 3]} scale={[6, 2, 1]} />
+          <Lightformer intensity={1} color="#FFC400" position={[-4, 1, -2]} scale={[3, 3, 1]} />
+        </Environment>
+        <Varco explode={explode} labels={explode > 0.45} partLabels={partLabels} />
+        <ContactShadows position={[0, 0, 0]} opacity={0.6} scale={3} blur={2.5} far={1.5} frames={1} />
+        <OrbitControls target={[0.1, 1.0, 0]} enableZoom={false} enablePan={false} minPolarAngle={0.9} maxPolarAngle={1.75} enableDamping />
+      </Canvas>
+    </div>
   );
 }
