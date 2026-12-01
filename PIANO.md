@@ -134,3 +134,8 @@ Il vecchio Worker `safezone` (v1) e il ponte sono stati eliminati. Token rimasti
 5. Prototipo reale: modello YOLO dei DPI e scanner su Raspberry Pi.
 6. Quando arriva l'MCP di Microsoft 365: caricare tutti i file nella cartella del gruppo.
 7. Da avere dall'utente: foto del team, nome del referente BASF, conferma dei ruoli.
+
+## Microsoft 365 (1/12/2026)
+- Cartella condivisa nel OneDrive di Elisey: "SafeZone - Team Catalyst (Innovation Week BASF)" con le sottocartelle 1 Presentazione, 2 Pitch e Speech, 3 Ricerche e info, 4 Loghi, più 00_LEGGIMI.md.
+- Il connettore carica solo file fino a 1 MB e non imposta la condivisione. PPTX e PDF originali li carica Elisey; la condivisione con Aimen, Cristian, Andrea e Manuel la fa Elisey.
+- Chat Teams del gruppo: "INFO_3". Francesco Daminelli è nella chat ma NON fa parte del progetto: non includerlo.
