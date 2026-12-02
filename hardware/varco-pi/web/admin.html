@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeZone · Pannello RSPP</title>
+<style>
+  :root{--navy:#0B1F3A;--y:#FFC400;--ok:#1F8A4C;--no:#C8102E;--bg:#F4F6FA;--line:#DCE2EC;--tx:#0B1F3A;--mut:#5B6B82}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 "DM Sans",system-ui,Arial,sans-serif}
+  header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;border-bottom:5px solid var(--y);flex-wrap:wrap}
+  header b{font-size:20px;flex:1}
+  header button{background:none;border:1px solid #fff6;color:#fff;border-radius:8px;padding:6px 12px;font:inherit}
+  main{max-width:1100px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:15px;color:var(--tx)}
+  .tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi b{display:block;font-size:30px}
+  .kpi span{color:var(--mut);font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600}
+  .wrap{overflow-x:auto}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+  .ok{background:var(--ok)} .stop{background:var(--no)} .negato{background:#6b2a3a}
+  input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-width:0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-family:inherit;font-weight:600;font-size:15px}
+  .btn.y{background:var(--y);color:var(--navy)}
+  .btn.r{background:var(--no)}
+  .login{max-width:360px;margin:60px auto;display:flex;flex-direction:column;gap:10px}
+  .err{color:var(--no)}
+  .hint{color:var(--mut);font-size:14px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><b>SafeZone · Pannello sicurezza</b><span id="chi"></span><button id="esci" hidden>Esci</button></header>
+<main>
+  <form class="card login" id="f-login">
+    <h2 style="margin:0">Accesso riservato</h2>
+    <p class="hint">Solo RSPP e portineria. I dati restano sulla rete interna.</p>
+    <input id="u" placeholder="Utente (rspp / portineria)" autocomplete="username" required>
+    <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn">Entra</button>
+    <p class="err" id="lerr"></p>
+  </form>
+
+  <section id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button data-t="riepilogo" aria-selected="true" data-rspp>Riepilogo</button>
+      <button data-t="eventi" data-rspp>Accessi</button>
+      <button data-t="qi" data-rspp>Quasi incidenti</button>
+      <button data-t="badge">Badge e visitatori</button>
+    </div>
+
+    <div data-p="riepilogo">
+      <div class="kpi" id="kpi"></div>
+      <div class="card" style="margin-top:16px">
+        <div class="row"><b style="flex:1">Area del varco</b><select id="area"></select><button class="btn" id="b-area">Imposta</button></div>
+        <p class="hint">L'RSPP decide quali DPI servono in ogni area (file config.json). Qui sceglie l'area di questo varco.</p>
+      </div>
+    </div>
+
+    <div class="card" data-p="eventi" hidden>
+      <div class="row" style="margin-bottom:10px"><b style="flex:1">Ultimi accessi</b><a class="btn y" href="/api/admin/eventi.csv">Scarica CSV</a></div>
+      <div class="wrap"><table><thead><tr><th>Ora</th><th>Area</th><th>Persona</th><th>Esito</th><th>Mancanti</th></tr></thead><tbody id="t-ev"></tbody></table></div>
+      <p class="hint">Conservati per i giorni indicati in config.json, poi cancellati in automatico. Nessuna immagine viene salvata.</p>
+    </div>
+
+    <div class="card" data-p="qi" hidden>
+      <div class="row" style="margin-bottom:10px"><b style="flex:1">Segnalazioni di quasi incidente</b><a class="btn y" href="/api/admin/quasi-incidenti.csv">Scarica CSV</a></div>
+      <div class="wrap"><table><thead><tr><th>Ora</th><th>Area</th><th>Categoria</th><th>Segnalato da</th><th>Nota</th></tr></thead><tbody id="t-qi"></tbody></table></div>
+      <p class="hint">Per ogni segnalazione l'RSPP decide un'azione correttiva. La base della piramide (circa 600 quasi incidenti per 1 infortunio grave, Bird 1969) è dove si previene.</p>
+    </div>
+
+    <div class="card" data-p="badge" hidden>
+      <b>Nuovo badge / visitatore</b>
+      <form class="row" id="f-badge" style="margin:10px 0 16px">
+        <input id="bc" placeholder="Codice badge (appoggialo sul lettore)" required>
+        <input id="bn" placeholder="Nome" required>
+        <select id="bp"><option value="visitatore">Visitatore</option><option value="fornitore">Fornitore / camionista</option><option value="esterno">Impresa esterna</option><option value="dipendente">Dipendente</option></select>
+        <span id="ba" class="row"></span>
+        <label class="row hint">Scade il <input id="bs" type="date"></label>
+        <button class="btn">Salva</button>
+      </form>
+      <div class="wrap"><table><thead><tr><th>Codice</th><th>Nome</th><th>Profilo</th><th>Aree abilitate</th><th>Scadenza</th><th></th></tr></thead><tbody id="t-b"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let RUOLO = null, AREE = {};
+const NOMI = { helmet: 'casco', glasses: 'occhiali', gloves: 'guanti', coat: 'camice', vest: 'gilet alta visibilità', mask: 'mascherina', earmuffs: 'cuffie' };
+const it = (s) => String(s || '').split(' ').filter(Boolean).map((k) => NOMI[k] || k).join(', ');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function api(p, body) {
+  const r = await fetch(p, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  return r.ok ? r.json() : Promise.reject(r.status);
+}
+async function avvio() {
+  RUOLO = (await api('/api/admin/io')).ruolo;
+  $('f-login').hidden = !!RUOLO; $('app').hidden = !RUOLO; $('esci').hidden = !RUOLO;
+  if (!RUOLO) return;
+  $('chi').textContent = RUOLO === 'rspp' ? 'RSPP' : 'Portineria';
+  document.querySelectorAll('[data-rspp]').forEach((b) => b.hidden = RUOLO !== 'rspp');
+  const s = await api('/api/stato'); AREE = s.aree;
+  $('area').innerHTML = Object.entries(AREE).map(([k, n]) => `<option value="${k}" ${k === s.area ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  $('ba').innerHTML = Object.entries(AREE).map(([k, n]) => `<label class="hint"><input type="checkbox" value="${k}"> ${esc(n)}</label>`).join('');
+  vai(RUOLO === 'rspp' ? 'riepilogo' : 'badge');
+}
+function vai(t) {
+  document.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-selected', b.dataset.t === t));
+  document.querySelectorAll('[data-p]').forEach((p) => p.hidden = p.dataset.p !== t);
+  ({ riepilogo, eventi, qi, badge: badgeT })[t]();
+}
+async function riepilogo() {
+  const ev = await api('/api/admin/eventi'), qi = await api('/api/admin/quasi-incidenti');
+  const oggi = new Date().toISOString().slice(0, 10), o = ev.filter((e) => e.ora.startsWith(oggi));
+  const n = (x) => o.filter((e) => e.esito === x).length;
+  const conf = o.length ? Math.round(100 * n('ok') / Math.max(1, n('ok') + n('stop'))) : 0;
+  const top = {}; o.forEach((e) => e.mancanti && e.mancanti.split(' ').forEach((m) => top[m] = (top[m] || 0) + 1));
+  const t = Object.entries(top).sort((a, b) => b[1] - a[1])[0];
+  $('kpi').innerHTML = [[o.length, 'passaggi oggi'], [conf + '%', 'conformi ai DPI'], [n('negato'), 'accessi negati'],
+    [qi.length, 'quasi incidenti segnalati'], [t ? (NOMI[t[0]] || t[0]) : '–', 'DPI più dimenticato']].map(([v, l]) => `<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+}
+async function eventi() {
+  $('t-ev').innerHTML = (await api('/api/admin/eventi')).map((e) => `<tr><td>${esc(e.ora)}</td><td>${esc(AREE[e.area] || e.area)}</td><td>${esc(e.nome || 'senza badge')}<br><span class="hint">${esc(e.profilo)}</span></td><td><span class="pill ${esc(e.esito)}">${esc(e.esito)}</span></td><td>${esc(it(e.mancanti))}</td></tr>`).join('') || '<tr><td colspan="5" class="hint">Nessun evento</td></tr>';
+}
+async function qi() {
+  $('t-qi').innerHTML = (await api('/api/admin/quasi-incidenti')).map((e) => `<tr><td>${esc(e.ora)}</td><td>${esc(AREE[e.area] || e.area)}</td><td>${esc(e.categoria)}</td><td>${esc(e.badge)}</td><td>${esc(e.nota)}</td></tr>`).join('') || '<tr><td colspan="5" class="hint">Nessuna segnalazione</td></tr>';
+}
+async function badgeT() {
+  const b = await api('/api/admin/badge');
+  $('t-b').innerHTML = Object.entries(b).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v.nome)}</td><td>${esc(v.profilo)}</td><td>${(v.aree || []).map((a) => esc(AREE[a] || a)).join(', ')}</td><td>${esc(v.scadenza || '–')}</td><td>${RUOLO === 'rspp' || v.profilo !== 'dipendente' ? `<button class="btn r" data-del="${esc(k)}">Elimina</button>` : ''}</td></tr>`).join('');
+}
+document.querySelector('.tabs').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) vai(b.dataset.t); };
+$('f-login').onsubmit = async (e) => {
+  e.preventDefault();
+  try { await api('/api/login', { utente: $('u').value, password: $('p').value }); $('lerr').textContent = ''; avvio(); }
+  catch { $('lerr').textContent = 'Utente o password errati'; }
+};
+$('esci').onclick = async () => { await api('/api/logout', {}); location.reload(); };
+$('b-area').onclick = async () => { await api('/api/admin/area', { area: $('area').value }); alert('Area aggiornata'); };
+$('f-badge').onsubmit = async (e) => {
+  e.preventDefault();
+  const aree = [...$('ba').querySelectorAll('input:checked')].map((i) => i.value);
+  try { await api('/api/admin/badge', { codice: $('bc').value, nome: $('bn').value, profilo: $('bp').value, aree, scadenza: $('bs').value }); e.target.reset(); badgeT(); }
+  catch (s) { alert(s === 403 ? 'Non autorizzato per questo profilo' : 'Errore'); }
+};
+$('t-b').onclick = async (e) => { const b = e.target.closest('[data-del]'); if (b && confirm('Eliminare il badge ' + b.dataset.del + '?')) { await api('/api/admin/badge', { codice: b.dataset.del, elimina: true }); badgeT(); } };
+avvio();
+</script>
+</body>
+</html>

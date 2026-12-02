@@ -1,22 +1,29 @@
 {
+  "nome_varco": "Varco 01",
   "area": "lab",
   "aree": {
-    "lab":      { "nome": "Laboratorio chimico", "richiesti": ["glasses", "gloves", "coat"] },
-    "store":    { "nome": "Magazzino",           "richiesti": ["helmet", "gloves"] },
-    "transfer": { "nome": "Travaso",             "richiesti": ["helmet", "glasses", "gloves"] }
+    "lab":       { "nome": "Laboratorio chimico", "richiesti": ["glasses", "gloves", "coat"] },
+    "magazzino": { "nome": "Magazzino fusti",     "richiesti": ["helmet", "gloves"] },
+    "travaso":   { "nome": "Reparto travaso",     "richiesti": ["helmet", "glasses", "gloves"] },
+    "cantiere":  { "nome": "Cantiere",            "richiesti": ["helmet", "vest"] }
   },
+  "badge_obbligatorio": false,
+  "secondi_attesa_persona": 10,
+
   "modello": "models/ppe-sh17-yolov8n.onnx",
   "camera": 0,
-  "larghezza_camera": 640,
-  "altezza_camera": 480,
+  "larghezza_camera": 1280,
+  "altezza_camera": 720,
+  "thread": 4,
   "soglia_rilevamento": 0.30,
   "soglia_dpi": 0.35,
-  "fotogrammi_controllo": 5,
-  "secondi_esito": 3.0,
+  "fotogrammi_controllo": 6,
+  "secondi_esito": 4.0,
   "secondi_assenza": 1.5,
-  "thread": 4,
-  "gpio": { "verde": 17, "giallo": 27, "rosso": 22, "cicalino": 23, "pulsante": 24 },
+
+  "arduino": "auto",
   "porta_web": 8080,
   "anteprima_web": true,
+  "giorni_conservazione_eventi": 90,
   "raccolta_dati": false
 }

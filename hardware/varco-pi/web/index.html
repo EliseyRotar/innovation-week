@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=720, initial-scale=1, user-scalable=no">
+<title>SafeZone · Varco</title>
+<style>
+  :root{--navy:#0B1F3A;--ink:#07152A;--y:#FFC400;--ok:#1F8A4C;--okb:#3DFF8A;--no:#C8102E;--nob:#FF2D4A;--tx:#E6ECF5;--mut:#9FB0C8}
+  *{box-sizing:border-box;margin:0;-webkit-user-select:none;user-select:none}
+  html,body{height:100%;background:var(--ink);color:var(--tx);font-family:"DM Sans",system-ui,Arial,sans-serif;overflow:hidden}
+  body{display:flex;flex-direction:column;width:720px;height:1280px;margin:0 auto}
+  header{display:flex;align-items:center;gap:14px;padding:22px 28px;background:var(--navy);border-bottom:6px solid var(--y)}
+  header svg{flex:none}
+  header .t{flex:1}
+  header b{display:block;font-size:30px;letter-spacing:-.5px}
+  header span{color:var(--y);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:2px}
+  .lang{background:none;border:2px solid var(--mut);color:var(--tx);border-radius:10px;font-family:inherit;font-weight:700;font-size:20px;padding:10px 14px}
+  .cam{position:relative;height:430px;background:#0d1626;overflow:hidden}
+  .cam img{width:100%;height:100%;object-fit:cover}
+  .cam .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:24px}
+  .stato{padding:26px 30px;display:flex;flex-direction:column;gap:6px;min-height:200px;justify-content:center;transition:background .25s}
+  .stato .big{font-size:54px;font-weight:800;line-height:1.05;letter-spacing:-1px}
+  .stato .small{font-size:26px;opacity:.9}
+  .s-attesa{background:var(--navy)}
+  .s-controllo{background:var(--y);color:var(--navy)}
+  .s-ok{background:var(--ok)}
+  .s-stop,.s-negato{background:var(--no)}
+  .dpi{display:flex;flex-direction:column;gap:12px;padding:24px 30px;flex:1}
+  .dpi h3{font-size:20px;color:var(--mut);text-transform:uppercase;letter-spacing:2px;font-weight:700}
+  .riga{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700}
+  .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#22324d;flex:none}
+  .ic.ok{background:var(--ok)} .ic.no{background:var(--no)}
+  .prod{margin-top:6px;font-size:22px;color:var(--y)}
+  nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px 24px 26px;background:var(--navy)}
+  nav button{min-height:96px;border-radius:18px;border:0;font-family:inherit;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 14px;text-align:left}
+  .b-qi{background:var(--y);color:var(--navy)}
+  .b-em{background:#fff;color:var(--no)}
+  .badgebar{padding:0 30px 14px;color:var(--mut);font-size:20px;display:flex;align-items:center;gap:10px}
+  /* finestre */
+  .modal{position:fixed;inset:0;background:var(--ink);display:none;flex-direction:column;z-index:10}
+  .modal.on{display:flex}
+  .mhead{display:flex;align-items:center;justify-content:space-between;padding:26px 30px;background:var(--navy);border-bottom:6px solid var(--y)}
+  .mhead b{font-size:34px}
+  .x{background:none;border:2px solid var(--mut);color:var(--tx);border-radius:14px;font-family:inherit;font-weight:800;font-size:26px;padding:12px 20px}
+  .mbody{flex:1;overflow:auto;padding:26px 30px;display:flex;flex-direction:column;gap:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tile{background:#13233d;border:2px solid #24385a;border-radius:16px;color:var(--tx);font-family:inherit;font-weight:700;font-size:26px;padding:22px;text-align:left;min-height:96px}
+  .tile.sel{border-color:var(--y);background:#1d2f4f}
+  .tile small{display:block;font-size:18px;color:var(--mut);font-weight:600;margin-top:6px}
+  textarea{width:100%;min-height:140px;border-radius:14px;border:2px solid #24385a;background:#0f1d33;color:var(--tx);font-family:inherit;font-size:24px;padding:16px}
+  .go{background:var(--y);color:var(--navy);border:0;border-radius:16px;font-family:inherit;font-weight:800;font-size:30px;padding:24px}
+  .check{display:flex;gap:14px;align-items:center;font-size:24px}
+  .check input{width:34px;height:34px}
+  .sec{background:#13233d;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+  .sec h4{font-size:22px;color:var(--y);text-transform:uppercase;letter-spacing:1.5px}
+  .sec p{font-size:23px;line-height:1.35}
+  .ghs{display:flex;gap:10px}
+  .ghs img{width:84px;height:84px;background:#fff;border-radius:8px}
+  .h{font-size:20px;color:var(--mut)}
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ok);color:#fff;font-family:inherit;font-weight:800;font-size:26px;padding:20px 30px;border-radius:16px;display:none;z-index:20}
+</style>
+</head>
+<body>
+<header>
+  <svg width="58" height="58" viewBox="0 0 320 320" aria-hidden="true"><polygon points="160,0 298.6,80 298.6,240 160,320 21.4,240 21.4,80" fill="#0B1F3A" stroke="#FFC400" stroke-width="14"/><path d="M160 78 L232 104 L232 162 C232 206 202 236 160 254 C118 236 88 206 88 162 L88 104 Z" fill="#FFC400"/><path d="M124 164 L150 192 L200 132" fill="none" stroke="#0B1F3A" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="t"><b id="area">—</b><span>SafeZone · <span id="varco"></span></span></div>
+  <button class="lang" id="lang">EN</button>
+</header>
+
+<div class="cam"><img id="cam" alt=""><div class="ph" id="ph">Privacy: nessuna immagine viene salvata</div></div>
+
+<section class="stato s-attesa" id="stato" role="status" aria-live="polite">
+  <div class="big" id="big">—</div><div class="small" id="small"></div>
+</section>
+
+<section class="dpi">
+  <h3 id="h-dpi">DPI richiesti</h3>
+  <div id="lista"></div>
+  <div class="prod" id="prod"></div>
+</section>
+<div class="badgebar" id="badgebar"></div>
+
+<nav>
+  <button class="b-qi" id="b-qi">⚠ <span id="t-qi">Segnala un quasi incidente</span></button>
+  <button class="b-em" id="b-em">✚ <span id="t-em">Emergenza prodotto</span></button>
+</nav>
+
+<!-- quasi incidente -->
+<div class="modal" id="m-qi">
+  <div class="mhead"><b id="t-qi2">Quasi incidente</b><button class="x" data-chiudi>✕</button></div>
+  <div class="mbody">
+    <p style="font-size:24px" id="t-qi3">Cosa hai visto? Ci vogliono 10 secondi e può evitare un infortunio.</p>
+    <div class="grid" id="cat"></div>
+    <textarea id="nota" placeholder="Nota (facoltativa)"></textarea>
+    <label class="check"><input type="checkbox" id="firma"> <span id="t-firma">Firma con il mio badge (altrimenti anonimo)</span></label>
+    <button class="go" id="invia">Invia segnalazione</button>
+  </div>
+</div>
+
+<!-- emergenza prodotto -->
+<div class="modal" id="m-em">
+  <div class="mhead"><b id="t-em2">Emergenza prodotto</b><button class="x" data-chiudi>✕</button></div>
+  <div class="mbody" id="em-body"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const T = {
+  it: { attesa: ['Avvicinati', 'Mettiti sull\'adesivo giallo'], attesaBadge: ['Appoggia il badge', 'Poi mettiti sull\'adesivo giallo'],
+        controllo: ['ALZA LE MANI', 'Sto controllando i DPI…'], ok: 'PUOI ENTRARE', stop: 'NON ENTRARE', negato: 'ACCESSO NEGATO',
+        dpi: 'DPI richiesti', qi: 'Segnala un quasi incidente', em: 'Emergenza prodotto', inviato: 'Grazie! Segnalazione inviata',
+        prod: 'Lavori con', badge: 'Badge letto:', firma: 'Firma con il mio badge (altrimenti anonimo)', invia: 'Invia segnalazione',
+        cats: [['scivolamento','Scivolamento / inciampo'],['sversamento','Sversamento o perdita'],['contenitore','Contenitore aperto o senza etichetta'],['incompatibili','Sostanze incompatibili vicine'],['dpi','DPI danneggiato o mancante'],['macchina','Macchina o attrezzo'],['vie_fuga','Via di fuga bloccata'],['altro','Altro']],
+        sez: {4:'Primo soccorso',5:'In caso di incendio',6:'Sversamento',8:'DPI necessari'}, usa: 'Lavoro con questo prodotto: aggiungi i suoi DPI al controllo', togli: 'Non lavoro più con prodotti', chiama: 'In emergenza chiama subito il 112 e avvisa il preposto.' },
+  en: { attesa: ['Come closer', 'Stand on the yellow sticker'], attesaBadge: ['Tap your badge', 'Then stand on the yellow sticker'],
+        controllo: ['RAISE YOUR HANDS', 'Checking your PPE…'], ok: 'YOU CAN GO IN', stop: 'DO NOT ENTER', negato: 'ACCESS DENIED',
+        dpi: 'Required PPE', qi: 'Report a near miss', em: 'Product emergency', inviato: 'Thank you! Report sent',
+        prod: 'Working with', badge: 'Badge:', firma: 'Sign with my badge (otherwise anonymous)', invia: 'Send report',
+        cats: [['scivolamento','Slip / trip'],['sversamento','Spill or leak'],['contenitore','Open or unlabelled container'],['incompatibili','Incompatible substances nearby'],['dpi','Damaged or missing PPE'],['macchina','Machine or tool'],['vie_fuga','Blocked escape route'],['altro','Other']],
+        sez: {4:'First aid',5:'Fire',6:'Spill',8:'Required PPE'}, usa: 'I work with this product: add its PPE to the check', togli: 'I no longer work with products', chiama: 'In an emergency call 112 immediately and tell your supervisor.' },
+};
+let L = 'it', S = null, SOST = null, cat = 'altro', badgeBuf = '', badgeT = 0;
+const $ = (id) => document.getElementById(id);
+
+async function api(p, body) {
+  const r = await fetch(p, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  return r.json();
+}
+function testi() {
+  const t = T[L];
+  $('h-dpi').textContent = t.dpi; $('t-qi').textContent = t.qi; $('t-em').textContent = t.em;
+  $('t-qi2').textContent = t.qi; $('t-em2').textContent = t.em; $('t-firma').textContent = t.firma; $('invia').textContent = t.invia;
+  $('lang').textContent = L === 'it' ? 'EN' : 'IT';
+  $('cat').innerHTML = t.cats.map(([k, n]) => `<button class="tile${k === cat ? ' sel' : ''}" data-cat="${k}">${n}</button>`).join('');
+}
+function disegna(s) {
+  S = s; const t = T[L];
+  $('area').textContent = s.nome_area; $('varco').textContent = s.varco;
+  const st = $('stato'); st.className = 'stato s-' + s.stato;
+  let big, small;
+  if (s.stato === 'attesa') [big, small] = s.badge_obbligatorio ? t.attesaBadge : t.attesa;
+  else if (s.stato === 'controllo') { [big, small] = t.controllo; if (s.msg) small = s.msg + ' · ' + small; }
+  else { big = t[s.stato]; small = s.msg; }
+  $('big').textContent = big; $('small').textContent = small || '';
+  $('lista').innerHTML = s.richiesti.map((r) => {
+    const cls = r.ok === true ? 'ok' : r.ok === false ? 'no' : '';
+    const ic = r.ok === true ? '✓' : r.ok === false ? '✕' : '•';
+    return `<div class="riga"><span class="ic ${cls}">${ic}</span>${r[L]}</div>`;
+  }).join('');
+  const p = s.prodotto && SOST && SOST.SOSTANZE.find((x) => x.id === s.prodotto);
+  $('prod').textContent = p ? `${t.prod}: ${L === 'it' ? p.nome : p.en}` : '';
+  $('badgebar').textContent = s.persona ? `${t.badge} ${s.persona}` : '';
+}
+async function ciclo() {
+  try { disegna(await api('/api/stato')); } catch (e) {}
+  setTimeout(ciclo, 250);
+}
+// anteprima della telecamera (solo sullo schermo del varco)
+async function cam() {
+  try {
+    const r = await fetch('/anteprima.jpg?' + Date.now());
+    if (r.ok) { const u = URL.createObjectURL(await r.blob()); const old = $('cam').src; $('cam').src = u; $('ph').style.display = 'none'; if (old.startsWith('blob:')) URL.revokeObjectURL(old); }
+  } catch (e) {}
+  setTimeout(cam, 150);
+}
+// il lettore di badge USB si comporta come una tastiera: digita il codice e poi Invio
+document.addEventListener('keydown', async (e) => {
+  const now = Date.now();
+  if (now - badgeT > 300) badgeBuf = '';
+  badgeT = now;
+  if (e.key === 'Enter') { if (badgeBuf.length >= 4) disegna(await api('/api/badge', { codice: badgeBuf })); badgeBuf = ''; }
+  else if (e.key.length === 1) badgeBuf += e.key;
+});
+function apri(id) { $(id).classList.add('on'); }
+document.querySelectorAll('[data-chiudi]').forEach((b) => b.onclick = () => b.closest('.modal').classList.remove('on'));
+$('lang').onclick = () => { L = L === 'it' ? 'en' : 'it'; testi(); if (S) disegna(S); api('/api/lingua', { lingua: L }); };
+$('b-qi').onclick = () => { cat = 'altro'; $('nota').value = ''; $('firma').checked = false; testi(); apri('m-qi'); };
+$('cat').onclick = (e) => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; testi(); } };
+$('invia').onclick = async () => {
+  await api('/api/quasi-incidente', { categoria: cat, nota: $('nota').value, firma: $('firma').checked });
+  $('m-qi').classList.remove('on'); toast(T[L].inviato);
+};
+function toast(m) { const t = $('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2500); }
+// emergenza prodotto: elenco offline delle schede di sicurezza
+function emElenco() {
+  const t = T[L];
+  $('em-body').innerHTML = `<p class="sec" style="font-size:24px;color:#fff;background:var(--no)">${t.chiama}</p>` +
+    `<div class="grid">${SOST.SOSTANZE.map((s) => `<button class="tile" data-s="${s.id}">${L === 'it' ? s.nome : s.en}<small>CAS ${s.cas}</small></button>`).join('')}</div>` +
+    (S && S.prodotto ? `<button class="go" style="background:#fff" data-togli>${t.togli}</button>` : '');
+}
+function emScheda(id) {
+  const t = T[L], s = SOST.SOSTANZE.find((x) => x.id === id);
+  $('em-body').innerHTML = `<div class="sec"><div class="ghs">${s.ghs.map((g) => `<img src="/web/${g}.svg" alt="${g}">`).join('')}</div>
+      <b style="font-size:34px">${L === 'it' ? s.nome : s.en}</b><div class="h">${s.h.join('<br>')}</div></div>` +
+    [4, 6, 5, 8].map((n) => s.sez[n] ? `<div class="sec"><h4>${t.sez[n]} · SDS ${n}</h4><p>${s.sez[n]}</p></div>` : '').join('') +
+    `<button class="go" data-usa="${s.id}">${t.usa}</button><button class="x" data-indietro>←</button>`;
+}
+$('em-body').onclick = async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) emScheda(b.dataset.s);
+  else if (b.dataset.usa) { disegna(await api('/api/prodotto', { id: b.dataset.usa })); $('m-em').classList.remove('on'); }
+  else if ('togli' in b.dataset) { disegna(await api('/api/prodotto', { id: null })); emElenco(); }
+  else if ('indietro' in b.dataset) emElenco();
+};
+$('b-em').onclick = async () => { if (!SOST) SOST = await api('/api/sostanze'); emElenco(); apri('m-em'); };
+api('/api/sostanze').then((d) => SOST = d);
+testi(); ciclo(); cam();
+</script>
+</body>
+</html>
