@@ -95,7 +95,7 @@ void loop() {
       break;
     case STOP:                // rosso lampeggiante per 2 s, poi fisso
     case NEGATO:
-      riempi(t < 2000 && (t / 250) % 2 ? CRGB::Black : ROSSO);
+      riempi((t < 2000 && (t / 250) % 2) ? CRGB(CRGB::Black) : ROSSO);
       break;
   }
   // esagono: sempre acceso, colore dello stato
