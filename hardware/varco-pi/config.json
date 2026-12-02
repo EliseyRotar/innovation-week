@@ -1,0 +1,22 @@
+{
+  "area": "lab",
+  "aree": {
+    "lab":      { "nome": "Laboratorio chimico", "richiesti": ["glasses", "gloves", "coat"] },
+    "store":    { "nome": "Magazzino",           "richiesti": ["helmet", "gloves"] },
+    "transfer": { "nome": "Travaso",             "richiesti": ["helmet", "glasses", "gloves"] }
+  },
+  "modello": "models/ppe-sh17-yolov8n.onnx",
+  "camera": 0,
+  "larghezza_camera": 640,
+  "altezza_camera": 480,
+  "soglia_rilevamento": 0.30,
+  "soglia_dpi": 0.35,
+  "fotogrammi_controllo": 5,
+  "secondi_esito": 3.0,
+  "secondi_assenza": 1.5,
+  "thread": 4,
+  "gpio": { "verde": 17, "giallo": 27, "rosso": 22, "cicalino": 23, "pulsante": 24 },
+  "porta_web": 8080,
+  "anteprima_web": true,
+  "raccolta_dati": false
+}
