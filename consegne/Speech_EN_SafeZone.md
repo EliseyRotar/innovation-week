@@ -39,7 +39,7 @@ Everything runs on a **Raspberry Pi**, so no images are stored. This protects wo
 ## 5. CRISTIAN · Team, timeline and business (slides 20–22) · ~50 s
 "Each of us has a role: AI, backend, hardware, design and research.
 In **December** we build the first AI prototype. From **January to March** we build the app and the gate. In **April and May** we test it with real users and prepare the stand for **Marconi's Day**.
-Our customers are chemical plants, laboratories and schools. Companies pay a monthly subscription, and the hardware costs less than 150 euros. For schools it is free."
+We start with chemical plants and laboratories: there are 3,700 chemical sites in Italy. Then factories, warehouses and, from the second year, large construction sites, the sector with the most deaths at work. A gate costs 1,490 euros plus 59 euros a month. With about 57 gates we break even. For schools it is free."
 
 ## 6. ELISEY · Conclusion · ~20 s
 "To sum up: SafeZone uses AI to help people **protect themselves and understand chemical risks in a few seconds**.
@@ -56,7 +56,9 @@ Thank you for listening. Do you have any questions?"
 | Does it work already? | Elisey | Not yet. We are building the first prototype in December and we will show it at Marconi's Day. |
 | Is the AI reliable? | Aimen | It answers only from official safety data sheets, and it always shows the source. |
 | What about privacy? | Aimen | Images are processed on the Raspberry Pi and never saved. |
-| How do you make money? | Cristian | A monthly subscription for companies and the sale of the hardware kit. |
+| How do you make money? | Cristian | We sell the installed gate (1,490 euros) and a monthly subscription (59 euros). We break even at about 57 gates. |
+| Why only chemistry? | Elisey | We start there because we have BASF as a partner, but the same gate works wherever PPE is mandatory. Next step: large construction sites. |
+| Can I enter with my colleague's helmet? | Aimen | No. First you tap your personal badge, then the camera checks your PPE. |
 | Who are your competitors? | Andrea | Companies like Intenseye, but they are expensive and generic. SafeZone is cheap and made for chemistry. |
 
 ## Useful words

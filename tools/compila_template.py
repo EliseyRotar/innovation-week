@@ -596,7 +596,7 @@ def slide17(s):
         [("Test del prototipo", {"bold": True})],
         "Precisione su 200 foto, tempo di risposta",
         [("Concorrenti", {"bold": True})],
-        "Intenseye, Protex AI: costosi e generici. SafeZone è low-cost e fatto per la chimica.",
+        "Protex AI: 45.000 $ a sito. SafeZone: 1.490 € a varco + 59 €/mese, fatto per la chimica.",
     ], size=17, color=WHITE, after=5)
 
 
@@ -605,10 +605,12 @@ def slide18(s):
     tf = tb.text_frame
     tb.left, tb.top, tb.width, tb.height = I(1.45), I(1.95), I(11.4), I(6.6)
     blocks = [
-        ("COSA FA", "Un assistente AI per la sicurezza nei reparti chimici: un varco con webcam controlla i DPI, "
-                    "l'app spiega i rischi di un'etichetta citando la scheda di sicurezza, una dashboard raccoglie i quasi-incidenti."),
-        ("TARGET", "Impianti chimici (come BASF Zingonia), laboratori industriali e scolastici."),
-        ("TIPO DI BUSINESS", "B2B: abbonamento per sito + kit Raspberry Pi. Gratis per le scuole."),
+        ("COSA FA", "Un varco intelligente all'ingresso delle aree a rischio: badge (sei abilitato a quest'area?), "
+                    "controllo dei DPI con l'AI in 2 secondi, info d'emergenza sul prodotto dalla scheda di sicurezza "
+                    "e segnalazione dei quasi incidenti per l'RSPP."),
+        ("TARGET", "Prima la chimica (3.700 siti, come BASF Zingonia) e i laboratori; poi manifattura e logistica; "
+                   "dal 2° anno i grandi cantieri. Vale anche per visitatori e fornitori."),
+        ("TIPO DI BUSINESS", "B2B: varco installato a 1.490 € + abbonamento 59 €/mese. Gratis per le scuole."),
         ("PERCHÉ INTERESSA A BASF", "Mette in pratica “health and safety first”, si può testare subito a Zingonia "
                                     "e BASF può offrirlo ai suoi clienti."),
     ]
@@ -693,21 +695,71 @@ def slide22(s):
     T = 13
     E6 = 1e6 / EMU_IN  # le coordinate del canvas sono misurate in milioni di EMU
     blocks = [
-        (0.7, 2.8, 3.2, 4.0, ["BASF Zingonia", "ITI Marconi", "Fornitori hardware", "OpenRouter (AI)", "Cloudflare"]),
-        (4.1, 2.12, 3.25, 1.95, ["Addestrare l'AI", "Sviluppare l'app", "Installare i varchi"]),
-        (4.1, 4.78, 3.25, 2.0, ["Dataset DPI", "Team AI e web", "Kit Raspberry Pi"]),
-        (7.55, 2.12, 3.3, 4.6, [[("Meno infortuni", {"bold": True})], "DPI controllati in 1 secondo",
-                                "Rischi spiegati in parole semplici", "Kit sotto i 150 €"]),
-        (11.05, 2.12, 3.2, 1.95, ["Installazione e formazione", "Assistenza dedicata"]),
-        (11.05, 4.78, 3.2, 2.0, ["Vendita diretta B2B", "Fiere e demo", "Sito e LinkedIn"]),
-        (14.45, 2.12, 3.1, 4.6, ["Impianti chimici", "Laboratori di analisi", "Scuole e università", "Clienti BASF"]),
-        (0.7, 7.6, 8.3, 2.1, ["Sviluppo software  ·  Hardware (~150 € a varco)", "Cloud e AI (gratis nel prototipo)  ·  Assistenza"]),
-        (9.3, 7.6, 8.2, 2.1, ["Abbonamento per sito (es. 49 €/mese)", "Vendita kit  ·  Installazione  ·  Gratis per le scuole"]),
+        (0.7, 2.8, 3.2, 4.0, ["BASF Zingonia", "Junior Achievement", "ITI Marconi", "Fornitori Raspberry", "Cloudflare (AI)"]),
+        (4.1, 2.12, 3.25, 1.95, ["Addestrare l'AI", "Costruire i varchi", "Installare e formare"]),
+        (4.1, 4.78, 3.25, 2.0, ["Dataset DPI + foto nostre", "Team AI, web e hardware", "Schede di sicurezza"]),
+        (7.55, 2.12, 3.3, 4.6, [[("Meno infortuni", {"bold": True})], "Badge + DPI in un solo varco",
+                                "Emergenza prodotto in 1 tocco", "Quasi incidenti in 10 s", "Niente cloud, niente video"]),
+        (11.05, 2.12, 3.2, 1.95, ["Installazione e formazione", "Assistenza in italiano"]),
+        (11.05, 4.78, 3.2, 2.0, ["Vendita diretta B2B", "Fiere (Ambiente Lavoro)", "Referenza BASF"]),
+        (14.45, 2.12, 3.1, 4.6, ["Impianti chimici", "Laboratori e farmaceutica", "Manifattura e logistica", "Grandi cantieri (anno 2)", "Scuole (gratis)"]),
+        (0.7, 7.6, 8.3, 2.1, ["Varco ~295 € + installazione ~150 €  ·  Marcatura CE", "Team, ufficio, privacy e assicurazione: ~75.000 €/anno"]),
+        (9.3, 7.6, 8.2, 2.1, ["Varco installato 1.490 €  ·  Abbonamento 59 €/mese", "Pareggio: ~57 varchi nel 1° anno"]),
     ]
     for x, y, w, h, body in blocks:
         paras = [b if isinstance(b, list) else "• " + b for b in body]
         add_text(s, x * E6, y * E6, w * E6, h * E6, paras, size=T, after=4)
     add_picture_fit(s, SZ_ICON, 17.05 * E6, 0.2 * E6, 1.1 * E6, 1.1 * E6, scale=0.95)
+
+
+def slide_mercato(s):
+    """Slide aggiunta dopo l'incontro con il Dream Coach di Junior Achievement: quanto è grande il mercato."""
+    add_text(s, 0.8, 0.4, 12.5, 1.0, ["IL NOSTRO MERCATO"], size=28, bold=True, color=NAVY)
+    add_text(s, 0.8, 1.25, 12.5, 0.6, ["Partiamo dalla chimica, cresciamo ovunque i DPI sono obbligatori"], size=15, color=GREY)
+    add_picture_fit(s, SZ_LOGO, 13.6, 0.2, 6.0, 1.5, scale=0.9)
+    # cerchi annidati (mercato totale, servibile, obiettivo), appoggiati sulla stessa base
+    base = 10.6
+    for d, fill, line in ((8.0, RGBColor(0xE6, 0xEE, 0xF8), B_DARKBLUE), (5.4, RGBColor(0xC9, 0xE6, 0xF4), B_LIGHTBLUE), (2.8, YELLOW, AMBER)):
+        add_box(s, 5.0 - d / 2, base - d, d, d, fill=fill, line=line, shape=MSO_SHAPE.OVAL, lw=2.5)
+    add_text(s, 2.6, 3.05, 4.8, 1.6, [[("MERCATO TOTALE", {"bold": True, "color": B_DARKBLUE})],
+                                     "Industria + costruzioni in Italia"], size=13, align=PP_ALIGN.CENTER, after=2)
+    add_text(s, 3.1, 5.6, 3.8, 1.6, [[("SERVIBILE", {"bold": True, "color": B_DARKBLUE})],
+                                    "Chimica, laboratori, manifattura, logistica, grandi cantieri"], size=12, align=PP_ALIGN.CENTER, after=2)
+    add_text(s, 3.7, 8.45, 2.6, 1.5, [[("OBIETTIVO", {"bold": True, "color": NAVY})], "Anno 1 · Lombardia"],
+             size=12, align=PP_ALIGN.CENTER, after=2)
+    # numeri a destra
+    rows = [
+        ("900.000+", "imprese in Italia dove servono i DPI: industria e costruzioni (stima su dati ISTAT)", B_DARKBLUE),
+        ("3.700", "siti chimici (Federchimica), 933 a rischio Seveso: circa 7.400 varchi solo nella chimica", B_LIGHTBLUE),
+        ("57 varchi", "nel 1° anno = pareggio: lo 0,8% della sola chimica. Si parte da BASF Zingonia", AMBER),
+    ]
+    x, w, y = 9.9, 9.4, 1.95
+    for v, lab, col in rows:
+        add_box(s, x, y, w, 1.55, fill=LIGHT, radius=0.1)
+        add_box(s, x, y + 0.18, 0.1, 1.19, fill=col, radius=0.5)
+        add_text(s, x + 0.3, y, 3.0, 1.55, [v], size=26, bold=True, color=col, anchor=MSO_ANCHOR.MIDDLE)
+        add_text(s, x + 3.35, y, w - 3.55, 1.55, [lab], size=13, anchor=MSO_ANCHOR.MIDDLE, spacing=0.95)
+        y += 1.72
+    add_box(s, x, y, w, 1.5, fill=NAVY, radius=0.1)
+    add_text(s, x + 0.3, y, w - 0.6, 1.5, [
+        [("1.490 € a varco + 59 €/mese", {"bold": True, "color": YELLOW})],
+        "Un sito con 3 varchi: ~6.600 € il 1° anno. Concorrente: 45.000 $ a sito.",
+    ], size=13, color=WHITE, anchor=MSO_ANCHOR.MIDDLE, after=3)
+    y += 1.65
+    add_box(s, x, y, w, 1.45, fill=RGBColor(0xFF, 0xF4, 0xCC), line=AMBER, radius=0.1, lw=2)
+    add_text(s, x + 0.3, y, w - 0.6, 1.45, [
+        [("Anno 2 · SafeZone Cantiere", {"bold": True, "color": AMBER})],
+        "Versione stagna a batteria, a noleggio, con il nuovo badge di cantiere. Le costruzioni: 175 morti nel 2025.",
+    ], size=12, color=NAVY, anchor=MSO_ANCHOR.MIDDLE, after=3)
+
+
+def aggiungi_slide_mercato(prs, dopo=22):
+    s = prs.slides.add_slide(prs.slide_layouts[6])
+    slide_mercato(s)
+    lst = prs.slides._sldIdLst
+    el = lst[-1]
+    lst.remove(el)
+    lst.insert(dopo, el)
 
 
 def main():
@@ -721,6 +773,7 @@ def main():
             fns[i](s)
         else:
             replace_group_name(s)
+    aggiungi_slide_mercato(prs)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(OUT))
     print("salvato", OUT)

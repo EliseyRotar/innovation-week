@@ -15,9 +15,9 @@ La slide delle consegne finali chiede una presentazione breve che risponda a 6 d
 | Domanda | Risposta breve |
 |---|---|
 | 1. Che problema risolve? | Nei reparti chimici si dimenticano i DPI, le etichette di pericolo sono difficili da capire al volo e le schede di sicurezza hanno 16 sezioni: troppe in un'emergenza. Nel 2024 la chimica italiana ha avuto 2.082 infortuni denunciati (INAIL). |
-| 2. Come funziona? | Tre parti. Un varco con webcam che controlla casco, occhiali e guanti in un secondo. Un'app che legge l'etichetta e spiega i rischi usando solo la scheda di sicurezza ufficiale. Una dashboard per il responsabile della sicurezza. Tutto gira su un Raspberry Pi, quindi le immagini non vengono salvate. |
-| 3. Chi sono i clienti? | Gli impianti chimici e di processo (come BASF Zingonia), i laboratori di analisi, le scuole e le università. Poi i clienti di BASF che usano i suoi prodotti. |
-| 4. Come guadagniamo? | Abbonamento mensile per ogni sito (ad esempio 49 € al mese per varco), vendita del kit hardware (meno di 150 €), installazione e formazione. Gratis per le scuole. |
+| 2. Come funziona? | Un varco con badge e telecamera: verifica che la persona sia abilitata all'area e che abbia casco, occhiali e guanti. Un'app che legge l'etichetta e spiega i rischi usando solo la scheda di sicurezza ufficiale. Una dashboard per il responsabile della sicurezza. Tutto gira su un Raspberry Pi, quindi le immagini non vengono salvate. |
+| 3. Chi sono i clienti? | Partiamo dalla chimica: 3.700 siti in Italia, come BASF Zingonia, e i laboratori. Poi manifattura e logistica (anche per visitatori e camionisti) e, dal secondo anno, i grandi cantieri: le costruzioni sono il settore con più morti sul lavoro (175 nel 2025). |
+| 4. Come guadagniamo? | Varco installato a 1.490 € (ci costa circa 445 € tra componenti e installazione) più 59 € al mese di abbonamento: aggiornamenti dell'AI, schede di sicurezza, assistenza. Con i costi fissi (circa 75.000 € all'anno) andiamo in pareggio con circa 57 varchi, lo 0,8% della sola chimica. Gratis per le scuole. |
 | 5. Chi sono i concorrenti? | Piattaforme di video-analisi per la sicurezza come Intenseye e Protex AI: sono cloud, costose e pensate per qualsiasi fabbrica. SafeZone costa poco, funziona in locale ed è pensato per la chimica (DPI, etichette e schede di sicurezza insieme). |
 | 6. Punti deboli da risolvere | L'AI può sbagliare con luce scarsa o DPI di colori insoliti; servono test sul campo a Zingonia; l'assistente deve sempre citare la fonte e non sostituire la formazione; bisogna verificare le regole sulla privacy dei lavoratori. |
 
@@ -44,8 +44,8 @@ Terzo: una **dashboard** per il responsabile della sicurezza."
 Tutto gira su un Raspberry Pi: le immagini non escono dallo stabilimento."
 
 **CRISTIAN · 30 s**
-"Il modello di business: abbonamento mensile per gli impianti e un kit hardware sotto i 150 euro. Gratis per le scuole, perché la sicurezza si impara da giovani.
-I concorrenti esistono, ma sono costosi e generici. SafeZone è pensato per la chimica."
+"Il modello di business: il varco installato costa 1.490 euro, più 59 euro al mese. Un sito con tre varchi spende circa 6.600 euro il primo anno; un concorrente come Protex AI chiede 45.000 dollari a sito. Andiamo in pareggio con 57 varchi, lo 0,8% della sola chimica.
+E non ci fermiamo alla chimica: lo stesso varco serve ovunque i DPI sono obbligatori. Il prossimo passo sono i grandi cantieri, il settore con più morti sul lavoro in Italia. Per le scuole è gratis, perché la sicurezza si impara da giovani."
 
 **ELISEY · 15 s**
 "Un impianto sicuro è un impianto sostenibile. SafeZone aiuta chi lavora con la chimica a proteggersi e a capire i rischi in pochi secondi. Provatelo: il varco è qui."
