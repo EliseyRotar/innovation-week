@@ -79,10 +79,20 @@ Ultima colonna del foglio, partecipazione a progetti JA o concorsi: da scrivere 
   - testato con 7 scenari simulati, permessi e screenshot;
   - **da provare** su Raspberry e telecamera veri; sketch Arduino non compilato (permesso negato in sessione).
 - **Hardware:** colonna 3D (`hardware/colonna/`, STL), `GUIDA_MONTAGGIO.md`, `PROTOCOLLO_TEST.md` con la liberatoria.
-- **Sito:** il 3D della colonna vera è su GitHub ma **non pubblicato**.
-  - Il deploy richiede un nuovo token temporaneo per il Worker ponte `safezone-relay`. Il vecchio token è scaduto.
-  - **Chiedere a Elisey** prima di creare o modificare token.
+- **Sito:** pubblicato il 2/12 con la colonna vera (deployment 18678a90). Pagine e API `/api/ask` verificate.
+- **Sketch Arduino:** compila per il Nano (arduino-cli 1.6, FastLED 3.10): 39% della flash, 52% della RAM.
+- **Permessi (2/12):** Elisey ha autorizzato tutto: download, push, token Cloudflare (temporanei e permanenti), Microsoft 365. Resta valido il divieto di eliminare token o credenziali.
 - **Excel Innovation Week:** colonna JA da compilare a mano: "SI – Impresa in Azione (Junior Achievement Italia)". Il connettore non scrive nelle celle senza sovrascrivere tutto il file.
+
+### Come ripubblicare il sito (dal 2/12/2026)
+- Token **permanente** `safezone-pages-permanente (sito SafeZone, NON eliminare)`:
+  - id `3ca993bc7f7c000f61254eace7980c84`, solo Pages Write;
+  - salvato come segreto `CF_TOKEN` nel Worker `safezone-relay`.
+  - **Il valore non è scritto da nessuna parte e non serve conoscerlo.**
+- Il segreto `RELAY_KEY` del ponte non è salvato qui. Prima di ogni deploy se ne genera uno nuovo via MCP Cloudflare (PUT `/workers/scripts/safezone-relay/secrets`), poi:
+  1. `cd sito && npx vite build`;
+  2. `npx wrangler pages functions build --outfile <scratch>/_worker.js`;
+  3. `RELAY_URL=https://safezone-relay.teamcatalyst.workers.dev RELAY_KEY=<nuova> WORKER_BUNDLE=<scratch>/_worker.js node scripts/deploy-relay.mjs`.
 
 ## 3. L'idea scelta: SafeZone
 Un assistente AI per la sicurezza nei reparti chimici, fatto di tre parti:
