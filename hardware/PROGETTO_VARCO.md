@@ -61,6 +61,18 @@ Il modello parametrico è in `hardware/colonna/colonna.scad`, i pezzi da stampar
 | Suono | Cicalino attivo 5 V su GPIO del Pi, tramite transistor | Bip OK / 3 bip STOP. |
 | Alimentazione | Alimentatore ufficiale 27 W (Pi) + alimentatore 5 V 6 A (LED) | Si inseriscono in una ciabatta nella base: un solo cavo va alla presa. |
 
+## 3b. Novità dopo l'incontro con il Dream Coach JA (2/12)
+- **Lettore badge** dietro il frontale, sotto lo schermo, con il simbolo "appoggia qui il badge" stampato. Il forex da 3 mm lascia passare il segnale.
+- **Flusso al varco:**
+  1. badge;
+  2. "Ciao Marco": controllo dell'abilitazione all'area (visitatori e fornitori solo nelle aree previste);
+  3. "Alza le mani";
+  4. controllo DPI;
+  5. "Marco, puoi entrare" oppure "Mancano gli occhiali".
+- **Touch screen:**
+  - pulsante "Segnala un quasi incidente" (badge, categoria, area, nota);
+  - pulsante "Emergenza prodotto": inquadra l'etichetta e mostra primo soccorso, sversamento, incendio e DPI necessari.
+
 ## 4. Programma
 
 - **Sistema:** Raspberry Pi OS 64 bit (Bookworm). Il varco parte da solo all'accensione: niente tastiera né mouse.
@@ -107,7 +119,8 @@ Il modello parametrico è in `hardware/colonna/colonna.scad`, i pezzi da stampar
 | 18 | Nastro adesivo segnaletico giallo/nero 50 mm | 1 | 8 € | Brico |
 | 19 | Cavi, guaina, fascette, ciabatta 3 prese, cavo USB-A → mini USB (Arduino) | 1 | 20 € | Amazon |
 | 20 | Adesivo a terra (vinile calpestabile 40 × 40 cm) | 1 | 15 € | copisteria |
-| | **Totale** | | **circa 530 €** (circa 480 € se l'acciaio lo taglia l'officina della scuola) | |
+| 21 | **Lettore badge USB** 125 kHz + 13,56 MHz (MIFARE), funziona come tastiera, + 5 tessere di prova | 1 | 25 € | Amazon |
+| | **Totale** | | **circa 555 €** (circa 505 € se l'acciaio lo taglia l'officina della scuola) | |
 
 Già nostri: Arduino Nano, Raspberry Pi 4 di riserva.
 

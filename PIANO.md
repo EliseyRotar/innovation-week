@@ -1,7 +1,7 @@
 # PIANO DI LAVORO · SafeZone (Team Catalyst) · Innovation Week 2026/27 con BASF
 
 > Memoria del progetto: tutto ciò che è stato deciso e fatto e quello che resta da fare.
-> Aggiornare questo file a ogni passo importante. Ultimo aggiornamento: 30/11/2026.
+> Aggiornare questo file a ogni passo importante. Ultimo aggiornamento: 2/12/2026.
 
 ## 0. REGOLA DELL'UTENTE
 **Mai eliminare o modificare token, credenziali o risorse sull'account dell'utente (Cloudflare, GitHub, ecc.) senza chiedere prima.**
@@ -36,6 +36,37 @@ Token di deploy attuale (il valore NON va scritto qui):
 
 Hardware disponibile: un Raspberry Pi 4, due Raspberry Pi 2 e uno o due kit Arduino. A scuola: stampante 3D, webcam e un budget possibile.
 Nome del gruppo: **Team Catalyst**. Progetto: **SafeZone · AI per la sicurezza chimica**.
+
+
+## 2b. Foglio ufficiale dell'Innovation Week e scadenze (aggiornato al 2/12/2026)
+Foglio: `IW_2026-27_link_registrazioni_attivita'_Gruppi.xlsx` (SharePoint innovationweek), scheda INFORMATICA, riga **INFO_3**.
+- Cluster **5Ai**, azienda **BASF**, nome del gruppo "SafeZone", capogruppo Elisey Rotar. C'è il link alla cartella OneDrive.
+- Membri: Valente Andrea (5BI), Tafihi Aimen (4BI), Rotar Elisey (5BI), Greco Manuel (5BI), Babaianu Cristian (3BI). Francesco Daminelli NON fa parte del gruppo.
+
+| Consegna | Scadenza |
+|---|---|
+| 1ª | **10/12/2026**. È probabilmente il template "MATERIALI START" compilato, cioè le nostre presentazioni in `consegne/`. |
+| 2ª | Marconi's Lab (data da sapere) |
+| 3ª | 24/03/2027 |
+| 4ª | 07/04/2027 |
+| 5ª | Marconi's Day |
+
+Ultima colonna del foglio, partecipazione a progetti JA o concorsi: da scrivere "SI – Impresa in Azione (Junior Achievement Italia)".
+
+**Altri gruppi con BASF** (sono concorrenti da cui distinguersi):
+- INFO_8 e INFO_26, nello stesso cluster 5Ai;
+- CHI_M_1 … CHI_M_5, di Chimica.
+
+## 2c. Junior Achievement · Dream Coach (2/12/2026)
+- Riassunto e decisioni: `dati utili al progetto/04_dream_coach_JA_2026-12-02.md`. La trascrizione completa è solo su OneDrive.
+- Mercato, costi, prezzo e normative: `dati utili al progetto/05_mercato_costi_normative.md`.
+- Domande per il tutor BASF: `dati utili al progetto/06_domande_tutor_BASF.md`.
+- **Nuove funzioni decise:**
+  - badge + aree abilitate (dipendente, visitatore, fornitore);
+  - segnalazione volontaria dei quasi incidenti dal touch screen;
+  - scanner come "Emergenza prodotto", collegato ai DPI richiesti;
+  - solo rete interna, con ruoli e permessi.
+- **Mercato:** prima la chimica (3.700 siti), poi laboratori, farmaceutica, cantieri e logistica. Pareggio stimato a circa 57 varchi.
 
 ## 3. L'idea scelta: SafeZone
 Un assistente AI per la sicurezza nei reparti chimici, fatto di tre parti:
