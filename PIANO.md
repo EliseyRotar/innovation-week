@@ -68,6 +68,22 @@ Ultima colonna del foglio, partecipazione a progetti JA o concorsi: da scrivere 
   - solo rete interna, con ruoli e permessi.
 - **Mercato:** prima la chimica (3.700 siti), poi laboratori, farmaceutica, cantieri e logistica. Pareggio stimato a circa 57 varchi.
 
+## 2d. Stato al 2/12/2026 (sera)
+- **Presentazione IT/EN rigenerata** con `tools/compila_template.py` e `tools/traduci_en.py`:
+  - nuova slide 23 "Il nostro mercato" (TAM/SAM/SOM, 57 varchi, prezzi, cantieri anno 2);
+  - slide 18 (idea) e 22 (Business Model Canvas) aggiornate.
+  - PDF in `consegne/`. Sono troppo grandi per il connettore (limite circa 3 MB): Elisey li carica a mano nella cartella OneDrive "1 - Presentazione".
+- **Pitch e speech** aggiornati con prezzi (1.490 € + 59 €/mese), pareggio e cantieri. Già caricati su OneDrive.
+- **Varco v2:** `hardware/varco-pi/`
+  - software con badge, aree (incluso Cantiere), quasi incidenti, emergenza prodotto, pannello RSPP/portineria, Arduino;
+  - testato con 7 scenari simulati, permessi e screenshot;
+  - **da provare** su Raspberry e telecamera veri; sketch Arduino non compilato (permesso negato in sessione).
+- **Hardware:** colonna 3D (`hardware/colonna/`, STL), `GUIDA_MONTAGGIO.md`, `PROTOCOLLO_TEST.md` con la liberatoria.
+- **Sito:** il 3D della colonna vera è su GitHub ma **non pubblicato**.
+  - Il deploy richiede un nuovo token temporaneo per il Worker ponte `safezone-relay`. Il vecchio token è scaduto.
+  - **Chiedere a Elisey** prima di creare o modificare token.
+- **Excel Innovation Week:** colonna JA da compilare a mano: "SI – Impresa in Azione (Junior Achievement Italia)". Il connettore non scrive nelle celle senza sovrascrivere tutto il file.
+
 ## 3. L'idea scelta: SafeZone
 Un assistente AI per la sicurezza nei reparti chimici, fatto di tre parti:
 1. **Varco DPI:** una webcam riconosce casco, occhiali e guanti (YOLO, dataset SH17 più foto nostre) e accende una luce rossa o verde.
