@@ -23,8 +23,8 @@ const STR = {
     ],
     facts: [['2.082', 'infortuni denunciati nella chimica italiana nel 2024', 'Fonte: INAIL'], ['933', 'stabilimenti a rischio di incidente rilevante in Italia', 'Fonte: ISPRA, 2024'], ['16', 'sezioni in ogni scheda di sicurezza: troppe in un\'emergenza', 'Regolamento REACH, allegato II']],
     explode: {
-      t: 'Il varco, pezzo per pezzo.', p: 'Lo costruiamo noi: guscio stampato in 3D a scuola, un Raspberry Pi 4 che fa girare l\'AI senza internet, una camera e un semaforo. Usa il cursore per aprirlo e trascinalo per girarlo.',
-      parts: ['Camera: riconosce casco, occhiali e guanti', 'Raspberry Pi 4: l\'AI gira in locale, nessuna immagine salvata', 'Schermo e semaforo LED: verde entri, rosso ti dice cosa manca', 'Guscio in PETG stampato in 3D e base in acciaio'],
+      t: 'Il varco, pezzo per pezzo.', p: 'Lo costruiamo noi: una colonna alta 1,6 m con telaio in alluminio, pezzi stampati in 3D a scuola, un Raspberry Pi 5 che fa girare l\'AI senza internet e strisce LED che diventano verdi o rosse. Usa il cursore per aprirla e trascinala per girarla.',
+      parts: ['Testa con telecamera grandangolare: riconosce casco, occhiali e guanti', 'Raspberry Pi 5: l\'AI gira in locale, nessuna immagine salvata', 'Schermo touch e strisce LED: verde entri, rosso ti dice cosa manca', 'Retro in plexiglass fumé: si vede dentro, Arduino comanda le luci'],
       drag: 'Trascina per ruotare',
     },
     demo: { t: 'Tre demo, tutte funzionanti.', cards: [['Varco DPI', 'Accendi la webcam: l\'AI riconosce casco, occhiali e guanti direttamente nel tuo browser.'], ['Scanner di etichette', 'Fotografa un\'etichetta e chiedi qualsiasi cosa: risponde solo dalla scheda di sicurezza.'], ['Dashboard sicurezza', 'Cosa vede il responsabile: passaggi al varco, DPI mancanti, quasi-incidenti sulla mappa.']] },
@@ -79,8 +79,8 @@ const STR = {
     ],
     facts: [['2,082', 'reported accidents in the Italian chemical industry in 2024', 'Source: INAIL'], ['933', 'major-hazard plants in Italy', 'Source: ISPRA, 2024'], ['16', 'sections in every safety data sheet: too many in an emergency', 'REACH Regulation, Annex II']],
     explode: {
-      t: 'The gate, piece by piece.', p: 'We build it ourselves: a case 3D-printed at school, a Raspberry Pi 4 running the AI with no internet, a camera and a traffic light. Use the slider to open it and drag to turn it.',
-      parts: ['Camera: recognises helmet, goggles and gloves', 'Raspberry Pi 4: the AI runs locally, no images stored', 'Screen and LED light: green you go in, red tells you what is missing', 'PETG case 3D-printed and steel base'],
+      t: 'The gate, piece by piece.', p: 'We build it ourselves: a 1.6 m column with an aluminium frame, parts 3D-printed at school, a Raspberry Pi 5 running the AI with no internet and LED strips that turn green or red. Use the slider to open it and drag to turn it.',
+      parts: ['Head with wide-angle camera: recognises helmet, goggles and gloves', 'Raspberry Pi 5: the AI runs locally, no images stored', 'Touch screen and LED strips: green you go in, red tells you what is missing', 'Smoked acrylic back: you can see inside, Arduino drives the lights'],
       drag: 'Drag to rotate',
     },
     demo: { t: 'Three demos, all working.', cards: [['PPE gate', 'Turn on your webcam: the AI recognises helmet, goggles and gloves right in your browser.'], ['Label scanner', 'Take a photo of a label and ask anything: it answers only from the safety data sheet.'], ['Safety dashboard', 'What the safety manager sees: gate passages, missing PPE, near misses on the map.']] },

@@ -117,7 +117,7 @@ function Explode() {
   const [webgl] = useState(hasWebGL);
   const L = t.explode.parts;
   const step = Math.min(4, Math.floor(e * 4.999));
-  const partLabels = { head: `1 · ${L[0].split(':')[0]}`, pi: '2 · Raspberry Pi 4', front: `3 · ${L[2].split(':')[0]}`, back: '4 · PETG 3D', base: '' };
+  const partLabels = { head: `1 · ${L[0].split(':')[0]}`, pi: '2 · Raspberry Pi 5', front: `3 · ${L[2].split(':')[0]}`, back: `4 · ${L[3].split(':')[0]}`, tray: 'Arduino', base: '' };
   return (
     <section className="sec" id="varco" style={{ background: 'var(--navy)' }}>
       <div className="wrap explode2">

@@ -1,6 +1,6 @@
 # SafeZone · Progetto del varco fisico (totem)
 
-Versione 1 · 2/12/2026 · da approvare con il team prima di stampare e comprare.
+Versione 2 · 2/12/2026 · design "Colonna SafeZone" (uguale al 3D del sito) · costruzione ibrida, retro trasparente.
 
 ## 1. Cosa deve fare
 1. La persona si mette sull'adesivo a terra.
@@ -10,57 +10,56 @@ Versione 1 · 2/12/2026 · da approvare con il team prima di stampare e comprare
    - **luce rossa + 3 bip**, con lo schermo che dice cosa manca ("Mancano: occhiali").
 4. Viene registrato solo l'evento: ora, area, esito e DPI mancanti. **Mai immagini né nomi.**
 
-## 2. Forma e misure
+## 2. Forma e misure · "Colonna SafeZone" (v2, scelta il 2/12)
+
+Stesso design del 3D del sito: una colonna blu con la testa gialla, le strisce LED e il retro trasparente.
+Il modello parametrico è in `hardware/colonna/colonna.scad`, i pezzi da stampare in `hardware/colonna/stl/`.
 
 ```
-          ▄▄▄       ← torretta luminosa verde/giallo/rosso + cicalino, punta a circa 2,00 m
-          ███          (si vede da lontano, stile industriale)
-      ┌─────────┐   ← TESTA stampata 3D (circa 140 × 230 × 70 mm)
-      │  ◉ cam  │      telecamera a 1,75 m, inclinata di 15° verso il basso (regolabile 0–25°)
-      │ ┌─────┐ │
-      │ │ 7"  │ │   ← schermo touch in verticale, centro a circa 1,50 m (altezza occhi)
-      │ │     │ │
-      │ └─────┘ │      dietro lo schermo: Raspberry Pi 5 con ventola
-      └────┬────┘
-           │        ← palo: profilo di alluminio 40×40, lungo 1,50 m (i cavi passano nella scanalatura)
-           │
-           │
-     ══════╧══════  ← base 50 × 50 cm (multistrato 18 mm + piedini), dentro: alimentatori e relè
-  👣 adesivo a terra a 1,30 m dal palo: "Mettiti qui · Stand here"
+     ▄▄▄▄▄▄▄    ← testa gialla 180×92×72 con Camera Module 3 Wide, perno a circa 1,66 m, inclinata di 15° (regolabile 0–25°)
+   ┌─┬─────┬─┐
+   │▌│ 7"  │▐│  ← Touch Display 2 verticale, centro a 1,45 m, cornice stampata
+   │▌└─────┘▐│
+   │▌   ⬡   ▐│  ← esagono SafeZone in PETG traslucido, retroilluminato (1,18 m)
+   │▌       ▐│  ← 2 strisce LED in profilo di alluminio con diffusore, alte 1,48 m
+   │▌▞▞▞▞▞▞▞▐│  ← fascia di pericolo (adesivo), a 0,26 m
+   └─────────┘     corpo 200 × 130 × 1600 mm, frontale e fianchi in forex blu, retro in plexiglass fumé
+  ▄▞▞▞▞▞▞▞▞▞▞▄  ← piastra in acciaio 420 × 300 × 6 mm con nastro giallo/nero
+  👣 adesivo a terra a 1,20 m dalla colonna
 ```
 
-**Perché queste misure** (Camera Module 3 Wide: 102° orizzontali, 67° verticali):
-- Con la telecamera a 1,75 m, inclinata di 15°, la persona a 1,30 m è inquadrata **da circa 2,15 m (sopra il casco) fino a circa 0,30 m (ginocchia)**.
-- Si vedono casco, occhiali, mani, guanti e camice; i piedi non servono.
-- I sistemi commerciali montano la telecamera a 2–2,5 m perché guardano persone più lontane. Il progetto Purdue simile al nostro la mette a circa 1,70 m inclinata in basso, come noi.
-- Il centro dello schermo a 1,50 m è comodo da vedere e toccare per persone tra 1,55 e 1,95 m.
-- La torretta in cima si vede anche da dietro la fila e "fa fabbrica": alla fiera attira.
+**Inquadratura** (Camera Module 3 Wide, 102° × 67°): con la telecamera a 1,70 m, inclinata di 15°, la persona a 1,20 m è vista da circa 2,10 m (sopra il casco) fino a circa 0,35 m (ginocchia).
 
-**Testa stampata in 3D** (PETG, pezzi entro 200 × 200 mm, così si stampano su qualsiasi stampante della scuola):
-- **cornice frontale**: ospita il display da 189,3 × 120,2 mm, ruotato in verticale;
-- **guscio posteriore**: Pi 5 avvitato dietro al display, prese d'aria, uscita cavi;
-- **cupolino telecamera**: snodo con vite per regolare l'inclinazione da 0 a 25°;
-- **attacco al profilo 40×40**: 2 viti M6 con dadi a T;
-- **supporto torretta**: in cima.
+**Struttura (ibrida):**
+- spina centrale: profilo di alluminio 20×40 lungo 1600 mm;
+- 5 coste stampate (194 × 124 mm) a 0, 400, 800, 1200 e 1586 mm, strette sulla spina con viti M5 e dadi a T;
+- pannelli in forex 3 mm avvitati alle coste con inserti a caldo M3;
+- retro in plexiglass fumé 3 mm: si vede l'elettronica;
+- in basso: piastra in acciaio con 2 squadrette per profilo.
 
-Colori: blu scuro `#0B1F3A`, con il bordo giallo `#FFC400` del logo SafeZone.
+**Pezzi da stampare** (PETG, piano da almeno 210 × 210 mm, circa 25–30 ore in totale):
+
+| File | Qtà | Colore | Misure (mm) |
+|---|---|---|---|
+| `costa.stl` | 5 | nero/grigio | 194 × 124 × 14 |
+| `tappo.stl` | 1 | blu | 200 × 130 × 53 |
+| `testa_anteriore.stl` + `testa_posteriore.stl` | 1+1 | **giallo** | 180 × 72 × 50 / 42 |
+| `cornice.stl` | 1 | blu | 144 × 206 × 7 |
+| `morsetto.stl` | 4 | qualsiasi | 20 × 14 × 19 |
+| `esagono.stl` | 1 | bianco o naturale traslucido | 68 × 59 × 11 |
+| `vassoio.stl` | 1 | nero | 150 × 110 × 12 |
 
 ## 3. Elettronica
 
 | Parte | Scelta | Perché |
 |---|---|---|
-| Computer | **Raspberry Pi 5 8 GB** + Active Cooler | Circa 2–3 volte più veloce del Pi 4. Stima per il nostro modello: circa 12–15 controlli al secondo contro i 5–7 del Pi 4. Il Pi 4 resta di riserva. |
-| Telecamera | **Camera Module 3 Wide** (12 MP, 120°, autofocus) | Grandangolo: inquadra tutta la persona da vicino. L'autofocus funziona anche con chi è più vicino o lontano. È ufficiale, quindi ha i driver sicuri. |
-| Schermo | **Touch Display 2 da 7"** (720 × 1280) | È ufficiale, si avvita il Pi dietro, è touch, ed è già pensato per stare in verticale. |
-| Luce | **Torretta LED 24 V a 3 colori con cicalino** | Si vede a 20 m ed è un oggetto industriale vero. |
-| Comando luce | **Modulo 4 relè 5 V optoisolato** | Il Pi lavora a 3,3 V e non può accendere direttamente una lampada a 24 V. |
-| Alimentazione | Alimentatore ufficiale USB-C 27 W + alimentatore 24 V 1 A | Si inseriscono in una ciabatta nella base: un solo cavo va alla presa. |
-
-Collegamenti GPIO:
-- relè 1 → verde (GPIO17);
-- relè 2 → giallo (GPIO27);
-- relè 3 → rosso (GPIO22);
-- relè 4 → cicalino (GPIO23).
+| Computer | **Raspberry Pi 5 8 GB** + Active Cooler | Circa 12–15 controlli al secondo con il nostro modello (il Pi 4 ne fa circa 5–7). Il Pi 4 resta di riserva. |
+| Telecamera | **Camera Module 3 Wide** | Grandangolo a 120° con autofocus, ufficiale. |
+| Schermo | **Touch Display 2 da 7"** | Ufficiale, touch, verticale; il Pi si avvita dietro. |
+| Luci | **2 strisce WS2812B 5 V, 60 LED/m** (2 × 1,48 m) + 7 LED dietro l'esagono | Tutta la colonna diventa verde o rossa, con animazione di scansione. |
+| Comando luci | **Arduino Nano** (quello che abbiamo), collegato al Pi via USB | Riceve dal Pi solo "OK", "STOP" o "SCAN" e fa le animazioni. È affidabile e indipendente dal Pi. |
+| Suono | Cicalino attivo 5 V su GPIO del Pi, tramite transistor | Bip OK / 3 bip STOP. |
+| Alimentazione | Alimentatore ufficiale 27 W (Pi) + alimentatore 5 V 6 A (LED) | Si inseriscono in una ciabatta nella base: un solo cavo va alla presa. |
 
 ## 4. Programma
 
@@ -93,20 +92,28 @@ Collegamenti GPIO:
 | 3 | Alimentatore ufficiale USB-C 27 W | 1 | 13 € | Melopero |
 | 4 | microSD 64 GB A2 (SanDisk Extreme) | 1 | 15 € | Amazon |
 | 5 | Camera Module 3 **Wide** | 1 | 43 € | Melopero |
-| 6 | Cavo telecamera per Pi 5 (mini 22 pin → 15 pin), 300 mm | 1 | 4 € | Melopero |
+| 6 | Cavo telecamera per Pi 5 (mini 22 pin → 15 pin), **500 mm** | 1 | 5 € | Melopero |
 | 7 | Touch Display 2 da 7" | 1 | 65 € | Melopero |
-| 8 | Torretta LED 24 V, 3 colori con cicalino (montaggio su palo) | 1 | 40–60 € economica / circa 200 € RS PRO industriale | Amazon / RS |
-| 9 | Modulo 4 relè 5 V optoisolato | 1 | 8 € | Amazon |
-| 10 | Alimentatore 24 V 1 A (o 2 A) con spina | 1 | 15 € | Amazon |
-| 11 | Profilo alluminio 40×40 tipo B, 1,5 m + 10 dadi a T M6 + viti | 1 | 30 € | Amazon / Dold Mechatronik |
-| 12 | Tavola multistrato 50 × 50 × 1,8 cm + 4 piedini antiscivolo + 4 squadrette | 1 | 25 € | Brico |
-| 13 | Filamento PETG 1 kg (blu scuro) + 250 g giallo | 1 | 30 € | Amazon |
-| 14 | Cavi Dupont, guaina, fascette, ciabatta 3 prese | 1 | 20 € | Amazon |
-| 15 | Adesivo a terra (stampa in copisteria, vinile calpestabile 40 × 40 cm) | 1 | 15 € | copisteria |
-| | **Totale** | | **circa 420 €** con torretta economica, **circa 580 €** con quella industriale | |
+| 8 | Striscia LED WS2812B 5 V, 60 LED/m, IP30, 5 m | 1 | 20 € | Amazon |
+| 9 | Profilo alluminio per LED 17 × 8 mm con diffusore opale, 2 m | 2 | 20 € | Amazon / Brico |
+| 10 | Alimentatore 5 V 6 A (30 W) con spina, + condensatore 1000 µF e resistenza 330 Ω | 1 | 18 € | Amazon |
+| 11 | Cicalino attivo 5 V 12 mm + transistor 2N2222 + resistenza 1 kΩ | 1 | 3 € | Amazon / laboratorio |
+| 12 | Profilo alluminio 20×40 tipo I (cava 6), 1600 mm + 20 dadi a T M5 + viti M5 | 1 | 30 € | Dold Mechatronik / Amazon |
+| 13 | Forex 3 mm blu scuro (o bianco da verniciare), 1000 × 2000 | 1 | 35 € | ferramenta / Leroy Merlin |
+| 14 | Plexiglass fumé 3 mm, 200 × 1600 (taglio su misura) | 1 | 30 € | negozio plexiglass / online |
+| 15 | Piastra in acciaio 420 × 300 × 6 mm + 2 squadrette 20×40 | 1 | 30 € | fabbro / officina della scuola |
+| 16 | Inserti a caldo M3 (50 pz) + viti M3×8 nere (50 pz) + viti M2 (camera) + perno M5×200 | 1 | 15 € | Amazon |
+| 17 | Filamento PETG 1 kg blu scuro + 1 kg giallo + 250 g naturale | 1 | 50 € | Amazon |
+| 18 | Nastro adesivo segnaletico giallo/nero 50 mm | 1 | 8 € | Brico |
+| 19 | Cavi, guaina, fascette, ciabatta 3 prese, cavo USB-A → mini USB (Arduino) | 1 | 20 € | Amazon |
+| 20 | Adesivo a terra (vinile calpestabile 40 × 40 cm) | 1 | 15 € | copisteria |
+| | **Totale** | | **circa 530 €** (circa 480 € se l'acciaio lo taglia l'officina della scuola) | |
 
-Facoltativo, se avanza budget:
-- **Raspberry Pi AI HAT+** (acceleratore AI): porta il riconoscimento a oltre 30 controlli al secondo. Non indispensabile.
+Già nostri: Arduino Nano, Raspberry Pi 4 di riserva.
+
+Facoltativo:
+- seconda colonna per il varco a due lati: solo LED, struttura e pannelli, circa 120 €, a marzo;
+- **Raspberry Pi AI HAT+**: porta il riconoscimento a oltre 30 controlli al secondo.
 
 ## 6. Tempi
 | Quando | Cosa |
