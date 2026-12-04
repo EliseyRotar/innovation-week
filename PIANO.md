@@ -94,6 +94,14 @@ Ultima colonna del foglio, partecipazione a progetti JA o concorsi: da scrivere 
   2. `npx wrangler pages functions build --outfile <scratch>/_worker.js`;
   3. `RELAY_URL=https://safezone-relay.teamcatalyst.workers.dev RELAY_KEY=<nuova> WORKER_BUNDLE=<scratch>/_worker.js node scripts/deploy-relay.mjs`.
 
+## 2e. 4/12/2026: nome e ruoli definitivi
+- Nome: **solo SafeZone**, niente più "Team Catalyst". Aggiornati presentazioni IT/EN, pitch, speech, sito (deploy e87cf649), documenti e OneDrive.
+- **Presentazioni rinominate:** `consegne/Innovationweek_26-27_SafeZone(.pptx|.pdf|_EN...)`.
+- **Cartella OneDrive** rinominata "SafeZone (Innovation Week BASF)". Il link condiviso resta valido. Aggiornati 00_LEGGIMI, pitch, speech e 04.
+- I due PDF vecchi sono nel cestino di OneDrive. I 4 file nuovi (6–8 MB) li carica Elisey in "1 - Presentazione".
+- **Pitch:** Elisey apertura · Manuel problema + business · Andrea soluzione · Cristian costruzione · Aimen chiusura.
+- **Messaggio in INFO_3** con nome e ruoli.
+
 ## 3. L'idea scelta: SafeZone
 Un assistente AI per la sicurezza nei reparti chimici, fatto di tre parti:
 1. **Varco DPI:** una webcam riconosce casco, occhiali e guanti (YOLO, dataset SH17 più foto nostre) e accende una luce rossa o verde.
