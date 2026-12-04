@@ -2,7 +2,7 @@
 
 Uso:  python3 tools/compila_template.py
 Input:  materiali/template_originale.pptx, brand/*.png
-Output: consegne/Innovationweek_26-27_TeamCatalyst_SafeZone.pptx
+Output: consegne/Innovationweek_26-27_SafeZone.pptx
 
 Regole di stile: si usa solo DM Sans (il font incorporato nel template),
 testi grandi (corpo 15-20 pt su una slide di 20"), poche parole per riquadro.
@@ -21,12 +21,12 @@ from pptx.util import Emu, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "materiali" / "template_originale.pptx"
-OUT = ROOT / "consegne" / "Innovationweek_26-27_TeamCatalyst_SafeZone.pptx"
+OUT = ROOT / "consegne" / "Innovationweek_26-27_SafeZone.pptx"
 BASF_LOGO = ROOT / "brand" / "basf_logo.png"
 SZ_LOGO = ROOT / "brand" / "safezone_logo.png"
 SZ_ICON = ROOT / "brand" / "safezone_icon.png"
 
-TEAM = "TEAM CATALYST"
+TEAM = "SAFEZONE"
 FONT = "DM Sans"
 A_NS = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 
@@ -258,7 +258,7 @@ def fix_template_fonts(prs):
 
 def slide1(s):
     replace_logo_placeholders(s)
-    set_text(find(s, 20), "TEAM CATALYST  ·  SafeZone", align=PP_ALIGN.CENTER)
+    set_text(find(s, 20), "SAFEZONE  ·  ITI MARCONI", align=PP_ALIGN.CENTER)
     members = [("ROTAR", "ELISEY", "5BI"), ("VALENTE", "ANDREA", "5BI"),
                ("GRECO", "MANUEL", "5BI"), ("TAFIHI", "AIMEN", "4BI"),
                ("BABAIANU", "CRISTIAN", "3BI"), ("", "", "")]
@@ -554,10 +554,10 @@ def slide16(s):
         remove(find(s, sid))
     set_text(find(s, 2), "Elementi di azione", size=34)
     actions = [
-        (15, 9, "1 · Ricerca", "Cristian + Aimen", ["Intervista a BASF Zingonia", "Questionario agli operatori", "Dati INAIL e ISPRA"]),
+        (15, 9, "1 · Ricerca e social", "Manuel + Aimen", ["Intervista BASF e questionari", "Mercato, costi e normative", "Social e video spot"]),
         (18, 11, "2 · AI per i DPI", "Elisey", ["Dataset + foto nostre", "Training YOLO", "Precisione > 90%"]),
-        (23, 19, "3 · App etichette", "Andrea + Elisey", ["Lettura etichette (OCR)", "Risposte dalle SDS", "AI gratuita (OpenRouter)"]),
-        (43, 39, "4 · Prototipo", "Manuel + Aimen", ["Varco con Raspberry Pi", "Case stampato in 3D", "Sito, video e stand"]),
+        (23, 19, "3 · Schermo e web", "Andrea + Elisey", ["Schermata del varco", "Sito e pannello RSPP", "Risposte dalle SDS"]),
+        (43, 39, "4 · Prototipo", "Cristian + Elisey", ["Colonna con Raspberry Pi", "Pezzi stampati in 3D", "Arduino e strisce LED"]),
     ]
     for hid, gid, title, who, items in actions:
         set_text(find(s, hid), title, size=26, bold=True)
@@ -654,13 +654,13 @@ def slide20(s):
 
     bw, bh = 6.6, 2.45
     tx, ty = (W - bw) / 2, 1.75
-    person(tx, ty, bw, bh, "PROJECT MANAGER · AI", "Elisey Rotar · 5BI", "coordina il team e il modello AI", NAVY,
+    person(tx, ty, bw, bh, "PROJECT MANAGER · AI E SVILUPPO", "Elisey Rotar · 5BI", "coordina il team, modello AI, software e Raspberry Pi", NAVY,
            badge="★ Vincitore Hackathon BASF 2026")
     roles = [
-        ("BACKEND & DATI", "Andrea Valente", "5BI · API e assistente SDS", B_DARKBLUE),
-        ("HARDWARE & IoT", "Manuel Greco", "5BI · Raspberry Pi e 3D", B_GREEN),
-        ("DESIGN & WEB", "Aimen Tafihi", "4BI · app, sito e grafica", B_ORANGE),
-        ("RICERCA & SOCIAL", "Cristian Babaianu", "3BI · interviste e video", B_RED),
+        ("WEB & FRONT-END", "Andrea Valente", "5BI · sito, schermo del varco, pannello", B_DARKBLUE),
+        ("RICERCA & BUSINESS", "Manuel Greco", "5BI · dati, mercato, costi, normative", B_GREEN),
+        ("HARDWARE & IoT", "Cristian Babaianu", "3BI · colonna, Arduino, LED, 3D", B_ORANGE),
+        ("SOCIAL MEDIA", "Aimen Tafihi", "4BI · social, foto, video spot", B_RED),
     ]
     cw, chh, gap = 4.35, 2.3, 0.3
     total = 4 * cw + 3 * gap
@@ -677,13 +677,13 @@ def slide20(s):
     ey = 7.9
     add_box(s, sx, ey, total, 1.2, fill=RGBColor(0xFF, 0xF4, 0xCC), line=AMBER, radius=0.25, lw=2)
     add_text(s, sx + 0.3, ey, total - 0.6, 1.2, [
-        [("SUPPORTO:  ", {"bold": True, "color": AMBER}), ("tutor BASF Zingonia (PCTO vinto all'Hackathon BASF) · docenti ITI Marconi", {"color": NAVY})]
+        [("SUPPORTO:  ", {"bold": True, "color": AMBER}), ("tutor BASF Zingonia (PCTO vinto all'Hackathon BASF) · Dream Coach Junior Achievement · docenti ITI Marconi", {"color": NAVY})]
     ], size=18, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
 
 
 def slide21(s):
-    for sid, txt in ((22, "AI e software\n(Elisey + Andrea)"), (23, "Hardware e design\n(Manuel + Aimen)"),
-                     (24, "Ricerca e marketing\n(Cristian + tutti)")):
+    for sid, txt in ((22, "AI e software\n(Elisey + Andrea)"), (23, "Hardware e 3D\n(Cristian + Elisey)"),
+                     (24, "Ricerca e social\n(Manuel + Aimen)")):
         set_text(find(s, sid), txt, align=PP_ALIGN.LEFT)
     for sid, txt in ((30, "Prototipo AI dei DPI"), (31, "App + assistente SDS"), (32, "Logo e sito web"),
                      (33, "Varco Raspberry + 3D"), (34, "Test con utenti + video"), (35, "Stand e pitch IT/EN")):

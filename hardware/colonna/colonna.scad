@@ -1,6 +1,6 @@
 // =====================================================================
 //  SafeZone · Colonna del varco DPI · modello parametrico (misure in mm)
-//  Team Catalyst · ITI G. Marconi Dalmine · Innovation Week 2026/27 con BASF
+//  SafeZone · ITI G. Marconi Dalmine · Innovation Week 2026/27 con BASF
 //
 //  Costruzione ibrida:
 //   - spina centrale in profilo di alluminio 20x40 (1600 mm)

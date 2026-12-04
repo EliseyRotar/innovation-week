@@ -14,7 +14,7 @@ const STR = {
     },
     how: { t: 'Come funziona SafeZone', p: 'Tre strumenti che lavorano insieme, dall\'ingresso del reparto fino all\'ufficio sicurezza.', steps: [['Il varco', 'All\'ingresso una camera controlla casco, occhiali e guanti in un secondo. Verde entri, rosso ti dice cosa manca.', 'Prova il varco'], ['Lo scanner', 'Inquadri l\'etichetta: l\'AI riconosce la sostanza e risponde usando solo la scheda di sicurezza.', 'Prova lo scanner'], ['La dashboard', 'Il responsabile vede chi è stato fermato, i DPI più dimenticati e i quasi-incidenti sulla mappa.', 'Apri la dashboard']] },
     places: { t: 'Dove serve, nel reparto', p: 'Tre punti di un magazzino chimico in cui un errore costa caro. Scegline uno.', tabs: ['Fusti', 'Scaffale', 'Cisternette'], help: 'Cosa fa SafeZone' },
-    trust: 'Team Catalyst · ITI G. Marconi, Dalmine · Innovation Week 2026/27 con BASF',
+    trust: 'SafeZone · ITI G. Marconi, Dalmine · Innovation Week 2026/27 con BASF',
     slider: 'Apri il varco',
     stages: [
       { n: 'Tappa 1 · Stoccaggio fusti', t: 'Venti fusti, quattro sostanze diverse.', p: 'Da lontano sembrano tutti uguali. Il pittogramma dice se brucia, se corrode o se è tossico: SafeZone lo riconosce e ti dice cosa fare.', card: ['Acetone · fusto 200 L', 'H225: i vapori prendono fuoco facilmente. Mai vicino a ossidanti.'] },
@@ -29,9 +29,9 @@ const STR = {
     },
     demo: { t: 'Tre demo, tutte funzionanti.', cards: [['Varco DPI', 'Accendi la webcam: l\'AI riconosce casco, occhiali e guanti direttamente nel tuo browser.'], ['Scanner di etichette', 'Fotografa un\'etichetta e chiedi qualsiasi cosa: risponde solo dalla scheda di sicurezza.'], ['Dashboard sicurezza', 'Cosa vede il responsabile: passaggi al varco, DPI mancanti, quasi-incidenti sulla mappa.']] },
     basf: { t: '“Health and safety first.”', p1: 'È uno dei valori di BASF, il più grande gruppo chimico al mondo, con uno stabilimento a Zingonia, a dieci chilometri dalla nostra scuola.', p2: 'A novembre il nostro project manager ha vinto l\'Hackathon BASF: il premio è un tirocinio proprio a Zingonia. Lì porteremo SafeZone per i primi test sul campo.', link: 'Leggi il progetto completo' },
-    team: { t: 'Team Catalyst', roles: ['5BI · project manager e AI · vincitore dell\'Hackathon BASF 2026', '5BI · backend e assistente delle schede', '5BI · hardware, Raspberry Pi e stampa 3D', '4BI · design, app e sito', '3BI · ricerca, interviste e video'] },
+    team: { t: 'Il team SafeZone', roles: ['5BI · project manager, AI e sviluppo · vincitore dell\'Hackathon BASF 2026', '5BI · web e front-end designer', '5BI · ricerca, mercato e business', '4BI · social media manager', '3BI · hardware e IoT'] },
     steps: [['Dicembre', 'Primo modello AI che riconosce i DPI'], ['Gennaio – marzo', 'Scanner, chat e varco su Raspberry Pi'], ['Aprile – maggio', 'Test con operatori e tecnici a Zingonia'], ['Marconi\'s Day', 'Varco e scanner dal vivo allo stand']],
-    foot: ['Team Catalyst · ITI G. Marconi, Dalmine · Innovation Week 2026/27 con BASF', 'Modelli 3D: Poly Haven (CC0). Pittogrammi GHS: UNECE. Modello DPI: dataset SH17 (CC BY-NC-SA), YOLOv8 (AGPL-3.0). Progetto scolastico: le risposte dell\'AI non sostituiscono la formazione.'],
+    foot: ['SafeZone · ITI G. Marconi, Dalmine · Innovation Week 2026/27 con BASF', 'Modelli 3D: Poly Haven (CC0). Pittogrammi GHS: UNECE. Modello DPI: dataset SH17 (CC BY-NC-SA), YOLOv8 (AGPL-3.0). Progetto scolastico: le risposte dell\'AI non sostituiscono la formazione.'],
     varco: {
       t: 'Varco DPI dal vivo', p: 'Mettiti davanti alla webcam. L\'AI gira nel tuo browser: nessuna immagine lascia il dispositivo.',
       start: 'Avvia la webcam', stopCam: 'Ferma la webcam', sim: 'Usa l\'operatore 3D', loading: 'Carico il modello AI', denied: 'Accesso alla webcam negato. Puoi provare con l\'operatore 3D.',
@@ -70,7 +70,7 @@ const STR = {
     },
     how: { t: 'How SafeZone works', p: 'Three tools working together, from the plant entrance to the safety office.', steps: [['The gate', 'At the entrance a camera checks helmet, goggles and gloves in one second. Green you go in, red tells you what is missing.', 'Try the gate'], ['The scanner', 'Point at the label: the AI recognises the substance and answers using only the safety data sheet.', 'Try the scanner'], ['The dashboard', 'The safety manager sees who was stopped, the most forgotten PPE and near misses on the map.', 'Open the dashboard']] },
     places: { t: 'Where it helps, in the plant', p: 'Three spots in a chemical warehouse where a mistake costs a lot. Pick one.', tabs: ['Drums', 'Shelf', 'IBC totes'], help: 'What SafeZone does' },
-    trust: 'Team Catalyst · ITI G. Marconi, Dalmine · Innovation Week 2026/27 with BASF',
+    trust: 'SafeZone · ITI G. Marconi, Dalmine · Innovation Week 2026/27 with BASF',
     slider: 'Open the gate',
     stages: [
       { n: 'Stop 1 · Drum storage', t: 'Twenty drums, four different substances.', p: 'From a distance they all look the same. The pictogram tells you if it burns, corrodes or is toxic: SafeZone recognises it and tells you what to do.', card: ['Acetone · 200 L drum', 'H225: the vapours catch fire easily. Never near oxidisers.'] },
@@ -85,9 +85,9 @@ const STR = {
     },
     demo: { t: 'Three demos, all working.', cards: [['PPE gate', 'Turn on your webcam: the AI recognises helmet, goggles and gloves right in your browser.'], ['Label scanner', 'Take a photo of a label and ask anything: it answers only from the safety data sheet.'], ['Safety dashboard', 'What the safety manager sees: gate passages, missing PPE, near misses on the map.']] },
     basf: { t: '“Health and safety first.”', p1: 'It is one of the values of BASF, the world\'s largest chemical company, which has a plant in Zingonia, ten kilometres from our school.', p2: 'In November our project manager won the BASF Hackathon: the prize is an internship right there in Zingonia, where we will take SafeZone for its first field tests.', link: 'Read the full project' },
-    team: { t: 'Team Catalyst', roles: ['5BI · project manager and AI · BASF Hackathon 2026 winner', '5BI · backend and safety sheet assistant', '5BI · hardware, Raspberry Pi and 3D printing', '4BI · design, app and website', '3BI · research, interviews and video'] },
+    team: { t: 'The SafeZone team', roles: ['5BI · project manager, AI and development · BASF Hackathon 2026 winner', '5BI · web and front-end designer', '5BI · research, market and business', '4BI · social media manager', '3BI · hardware and IoT'] },
     steps: [['December', 'First AI model that recognises PPE'], ['January – March', 'Scanner, chat and gate on Raspberry Pi'], ['April – May', 'Tests with workers and technicians in Zingonia'], ['Marconi\'s Day', 'Live gate and scanner at our stand']],
-    foot: ['Team Catalyst · ITI G. Marconi, Dalmine · Innovation Week 2026/27 with BASF', '3D models: Poly Haven (CC0). GHS pictograms: UNECE. PPE model: SH17 dataset (CC BY-NC-SA), YOLOv8 (AGPL-3.0). School project: AI answers do not replace safety training.'],
+    foot: ['SafeZone · ITI G. Marconi, Dalmine · Innovation Week 2026/27 with BASF', '3D models: Poly Haven (CC0). GHS pictograms: UNECE. PPE model: SH17 dataset (CC BY-NC-SA), YOLOv8 (AGPL-3.0). School project: AI answers do not replace safety training.'],
     varco: {
       t: 'Live PPE gate', p: 'Stand in front of the webcam. The AI runs in your browser: no image leaves your device.',
       start: 'Start webcam', stopCam: 'Stop webcam', sim: 'Use the 3D worker', loading: 'Loading the AI model', denied: 'Webcam access denied. You can try the 3D worker instead.',

@@ -1,4 +1,4 @@
-# PIANO DI LAVORO · SafeZone (Team Catalyst) · Innovation Week 2026/27 con BASF
+# PIANO DI LAVORO · SafeZone · Innovation Week 2026/27 con BASF
 
 > Memoria del progetto: tutto ciò che è stato deciso e fatto e quello che resta da fare.
 > Aggiornare questo file a ogni passo importante. Ultimo aggiornamento: 2/12/2026.
@@ -26,16 +26,16 @@ Token di deploy attuale (il valore NON va scritto qui):
 - **Prof d'inglese:** vuole il PowerPoint identico in inglese e una presentazione orale "non nel dettaglio". FATTO.
 
 ## 2. Team
-| Nome | Classe | Ruolo proposto (da confermare) |
+| Nome | Classe | Ruolo (confermato il 4/12/2026) |
 |---|---|---|
-| Elisey Rotar | 5BI | Project manager e AI. **Vincitore dell'Hackathon BASF "MarketStrategist" del 26/11/2026**: premio di 40 ore di PCTO a BASF Zingonia. Progetto: PIRadar, github.com/EliseyRotar/piradar-basf-hackathon |
-| Andrea Valente | 5BI | Backend, dati e assistente delle schede di sicurezza |
-| Manuel Greco | 5BI | Hardware, Raspberry Pi e stampa 3D |
-| Aimen Tafihi | 4BI | Design, app e sito |
-| Cristian Babaianu | 3BI | Ricerca, interviste, video e social |
+| Elisey Rotar | 5BI | **Project manager, AI e sviluppo**: modello AI, programma del varco, Raspberry Pi, coordinamento. **Vincitore dell'Hackathon BASF "MarketStrategist" del 26/11/2026**: premio di 40 ore di PCTO a BASF Zingonia. Progetto: PIRadar, github.com/EliseyRotar/piradar-basf-hackathon |
+| Andrea Valente | 5BI | **Web e front-end designer**: sito, schermata del varco, pannello RSPP, grafica |
+| Manuel Greco | 5BI | **Ricerca, mercato e business**: dati, interviste, costi, normative; risponde alle domande sul business |
+| Aimen Tafihi | 4BI | **Social media manager**: social, foto, video spot |
+| Cristian Babaianu | 3BI | **Hardware e IoT**: montaggio della colonna, Arduino, LED, stampa 3D, test |
 
 Hardware disponibile: un Raspberry Pi 4, due Raspberry Pi 2 e uno o due kit Arduino. A scuola: stampante 3D, webcam e un budget possibile.
-Nome del gruppo: **Team Catalyst**. Progetto: **SafeZone · AI per la sicurezza chimica**.
+Nome del gruppo: **SafeZone** (dal 4/12/2026 non usiamo più "Team Catalyst"). Progetto: **SafeZone · AI per la sicurezza chimica**.
 
 
 ## 2b. Foglio ufficiale dell'Innovation Week e scadenze (aggiornato al 2/12/2026)
@@ -193,6 +193,6 @@ Il vecchio Worker `safezone` (v1) e il ponte sono stati eliminati. Token rimasti
 7. Da avere dall'utente: foto del team, nome del referente BASF, conferma dei ruoli.
 
 ## Microsoft 365 (1/12/2026)
-- Cartella condivisa nel OneDrive di Elisey: "SafeZone - Team Catalyst (Innovation Week BASF)" con le sottocartelle 1 Presentazione, 2 Pitch e Speech, 3 Ricerche e info, 4 Loghi, più 00_LEGGIMI.md.
+- Cartella condivisa nel OneDrive di Elisey: "SafeZone (Innovation Week BASF)" (rinominata il 4/12, prima "SafeZone - Team Catalyst") con le sottocartelle 1 Presentazione, 2 Pitch e Speech, 3 Ricerche e info, 4 Loghi, più 00_LEGGIMI.md.
 - Il connettore carica solo file fino a 1 MB e non imposta la condivisione. PPTX e PDF originali li carica Elisey; la condivisione con Aimen, Cristian, Andrea e Manuel la fa Elisey.
 - Chat Teams del gruppo: "INFO_3". Francesco Daminelli è nella chat ma NON fa parte del progetto: non includerlo.

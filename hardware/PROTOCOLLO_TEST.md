@@ -68,7 +68,7 @@ Io sottoscritto/a __________________________, classe ______
 (per i minorenni) e il genitore / tutore __________________________
 
 dichiaro di essere stato/a informato/a che:
-- il progetto scolastico **SafeZone** (Team Catalyst, ITI G. Marconi Dalmine, Innovation Week 2026/27) raccoglie fotografie durante i test del varco DPI, solo nel laboratorio e solo nei giorni di test;
+- il progetto scolastico **SafeZone** (ITI G. Marconi Dalmine, Innovation Week 2026/27) raccoglie fotografie durante i test del varco DPI, solo nel laboratorio e solo nei giorni di test;
 - le foto servono **solo** ad addestrare e verificare il modello di intelligenza artificiale che riconosce i DPI (occhiali, guanti, camice);
 - le foto **non vengono pubblicate** né usate per riconoscere o identificare le persone;
 - sono conservate sul dispositivo del progetto e sul OneDrive scolastico del gruppo, e vengono **cancellate entro il 30/06/2027**;

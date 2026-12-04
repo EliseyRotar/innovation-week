@@ -1,6 +1,6 @@
 # Incontro con il Dream Coach di Junior Achievement · 2/12/2026
 
-Circa 30 minuti, registrati da Elisey. Erano presenti i 5 membri di Team Catalyst (INFO_3).
+Circa 30 minuti, registrati da Elisey. Erano presenti i 5 membri del gruppo SafeZone (INFO_3).
 In fondo c'è la trascrizione completa, riordinata.
 
 ## Cosa ci ha detto, in 12 punti

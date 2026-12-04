@@ -1,6 +1,6 @@
 # SafeZone · Pitch in italiano (3 minuti) e presentazione breve
 
-Team Catalyst · ITI G. Marconi Dalmine · Innovation Week 2026/27 con BASF
+SafeZone · ITI G. Marconi Dalmine · Innovation Week 2026/27 con BASF
 
 La slide delle consegne finali chiede una presentazione breve che risponda a 6 domande e contenga **logo, mission e vision**, più un **video di massimo 3 minuti**. Questo testo serve per tutte e due le cose: il pitch al Marconi's Day e la voce del video.
 
@@ -24,31 +24,32 @@ La slide delle consegne finali chiede una presentazione breve che risponda a 6 d
 ---
 
 ## Copione del pitch (3 minuti)
+Ognuno parla della parte del progetto di cui si occupa.
+Le parti si possono scambiare: come ha detto il Dream Coach, parla chi è più bravo a parlare.
 
-**ELISEY · 30 s**
-"Buongiorno, siamo il Team Catalyst. Un catalizzatore accelera una reazione chimica: noi vogliamo accelerare la sicurezza.
-A novembre ho vinto l'**Hackathon di BASF** e il premio è un PCTO di 40 ore nello stabilimento BASF di Zingonia, a 10 chilometri da qui. Lì abbiamo capito una cosa: per BASF la sicurezza viene prima di tutto. È scritto nei suoi valori: *health and safety first*."
+**ELISEY (project manager, AI e sviluppo) · 25 s**
+"Buongiorno, siamo **SafeZone**, cinque studenti dell'ITI Marconi.
+A novembre ho vinto l'**Hackathon di BASF**, e il premio è un PCTO di 40 ore nello stabilimento BASF di Zingonia, a 10 chilometri da qui. Lì abbiamo capito una cosa: per BASF la sicurezza viene prima di tutto. È scritto nei suoi valori: *health and safety first*."
 
-**MANUEL · 30 s**
+**MANUEL (ricerca e business) · 35 s**
 "Il problema. In un reparto chimico basta un attimo: dimentichi gli occhiali, non riconosci un simbolo, non hai tempo di leggere una scheda di sicurezza di 16 sezioni.
-Nel 2024 nella chimica italiana ci sono stati **2.082 infortuni** denunciati. E in Italia ci sono **933 stabilimenti a rischio di incidente rilevante**."
+Nel 2024 nella chimica italiana ci sono stati **2.082 infortuni** denunciati. E in Italia ci sono **933 stabilimenti a rischio di incidente rilevante**. I più esposti sono i visitatori e le imprese esterne, che non conoscono le regole del reparto."
 
-**AIMEN · 45 s**
-"La nostra soluzione si chiama **SafeZone**.
-Primo: un **varco intelligente**. Ti metti davanti alla telecamera e in un secondo sa se hai casco, occhiali e guanti. Se manca qualcosa, la luce resta rossa.
-Secondo: uno **scanner di etichette**. Inquadri un fusto e l'AI ti dice in parole semplici cosa rischi, quali protezioni servono e cosa non va messo vicino. Risponde solo dalla scheda di sicurezza ufficiale e ti dice da quale sezione ha preso l'informazione.
-Terzo: una **dashboard** per il responsabile della sicurezza."
+**ANDREA (web e front-end) · 45 s**
+"La soluzione si chiama **SafeZone**: una colonna all'ingresso delle aree a rischio.
+Appoggi il **badge** e il varco controlla se sei abilitato a quell'area. Poi lo schermo ti dice "alza le mani" e in due secondi l'AI controlla **casco, occhiali e guanti**. Verde: puoi entrare. Rosso: ti dice cosa manca.
+Se c'è un'emergenza con un prodotto, con un tocco hai **primo soccorso, sversamento e incendio** presi dalla scheda di sicurezza ufficiale. E chiunque può **segnalare un quasi incidente** in dieci secondi. Il responsabile della sicurezza vede tutto nel suo pannello."
 
-**ANDREA · 30 s**
-"Come funziona dentro: un modello di visione artificiale (YOLO) per i DPI, la lettura del testo per le etichette e un'AI che cerca le risposte solo nelle schede ufficiali. È lo stesso metodo con cui abbiamo vinto l'hackathon: **solo fonti verificate, e la decisione finale resta a una persona**.
-Tutto gira su un Raspberry Pi: le immagini non escono dallo stabilimento."
+**CRISTIAN (hardware e IoT) · 30 s**
+"Come è fatta: una colonna di un metro e sessanta con dentro un **Raspberry Pi 5**, che fa girare l'AI senza internet, e un **Arduino** che comanda le luci. Il telaio è in alluminio e i pezzi sono stampati in 3D a scuola.
+Le immagini **non vengono mai salvate** e i dati restano nella rete dell'azienda. E la decisione finale resta sempre a una persona."
 
-**CRISTIAN · 30 s**
+**MANUEL (ricerca e business) · 30 s**
 "Il modello di business: il varco installato costa 1.490 euro, più 59 euro al mese. Un sito con tre varchi spende circa 6.600 euro il primo anno; un concorrente come Protex AI chiede 45.000 dollari a sito. Andiamo in pareggio con 57 varchi, lo 0,8% della sola chimica.
-E non ci fermiamo alla chimica: lo stesso varco serve ovunque i DPI sono obbligatori. Il prossimo passo sono i grandi cantieri, il settore con più morti sul lavoro in Italia. Per le scuole è gratis, perché la sicurezza si impara da giovani."
+E non ci fermiamo alla chimica: il prossimo passo sono i grandi cantieri, il settore con più morti sul lavoro in Italia."
 
-**ELISEY · 15 s**
-"Un impianto sicuro è un impianto sostenibile. SafeZone aiuta chi lavora con la chimica a proteggersi e a capire i rischi in pochi secondi. Provatelo: il varco è qui."
+**AIMEN (social media) · 15 s**
+"Un impianto sicuro è un impianto sostenibile. SafeZone aiuta chi lavora con la chimica a proteggersi in pochi secondi. Provatelo: il varco è qui. E seguiteci sui social per vedere come lo costruiamo."
 
 ---
 
@@ -56,6 +57,8 @@ E non ci fermiamo alla chimica: lo stesso varco serve ovunque i DPI sono obbliga
 Stesso testo del pitch, con queste immagini:
 1. Logo animato e titolo (5 s).
 2. Elisey e la frase sull'hackathon BASF.
+
+Riprese, montaggio e pubblicazione: Aimen, con l'aiuto di tutti.
 3. Primo piano di un'etichetta di pericolo, mentre si parla del problema.
 4. Demo del varco: prima rosso senza occhiali, poi verde con gli occhiali.
 5. Demo dello scanner: il telefono inquadra un'etichetta e appare la spiegazione.

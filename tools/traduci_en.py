@@ -19,8 +19,8 @@ def norm(t):
 EN = {norm(k): v for k, v in _EN.items()}
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "consegne" / "Innovationweek_26-27_TeamCatalyst_SafeZone.pptx"
-OUT = ROOT / "consegne" / "Innovationweek_26-27_TeamCatalyst_SafeZone_EN.pptx"
+SRC = ROOT / "consegne" / "Innovationweek_26-27_SafeZone.pptx"
+OUT = ROOT / "consegne" / "Innovationweek_26-27_SafeZone_EN.pptx"
 
 
 def text_frames(shapes):

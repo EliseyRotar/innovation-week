@@ -1,4 +1,4 @@
-# SafeZone – Team Catalyst (Innovation Week 26-27 · BASF)
+# SafeZone (Innovation Week 26-27 · BASF)
 
 **SafeZone** è un assistente AI per la sicurezza nei reparti chimici:
 1. **Varco DPI**: una webcam verifica che l'operatore indossi casco, occhiali e guanti prima di entrare.
